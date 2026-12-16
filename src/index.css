@@ -2,6 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    color-scheme: light;
+    --rv-page: 248 250 252;
+    --rv-panel: 255 255 255;
+    --rv-subtle: 241 245 249;
+    --rv-raised: 226 232 240;
+    --rv-ink: 15 23 42;
+    --rv-copy: 51 65 85;
+    --rv-muted: 71 85 105;
+    --rv-line: 226 232 240;
+    --rv-brand: 67 56 202;
+    --rv-brand-soft: 238 242 255;
+    --rv-focus: 79 70 229;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --rv-page: 15 23 42;
+    --rv-panel: 24 35 55;
+    --rv-subtle: 31 43 64;
+    --rv-raised: 46 60 82;
+    --rv-ink: 241 245 249;
+    --rv-copy: 203 213 225;
+    --rv-muted: 160 176 198;
+    --rv-line: 61 77 104;
+    --rv-brand: 165 180 252;
+    --rv-brand-soft: 39 48 82;
+    --rv-focus: 165 180 252;
+  }
+
+  html {
+    @apply bg-page text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--rv-focus));
+    outline-offset: 2px;
+  }
+}
+
 /* Fix for the Map height */
 .leaflet-container {
   width: 100%;
@@ -10,26 +51,26 @@
 
 /* Custom Leaflet Tooltip Styling */
 .leaflet-tooltip.custom-leaflet-tooltip {
-    background-color: white;
-    border: 1px solid #e2e8f0;
+    background-color: rgb(var(--rv-panel));
+    border: 1px solid rgb(var(--rv-line));
     border-radius: 6px;
     box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 11px;
     padding: 2px 6px;
-    color: #334155;
+    color: rgb(var(--rv-copy));
 }
 
 /* Item 14.3: thin scrollbar used across RentVision panels */
 @layer utilities {
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-color: rgb(var(--rv-muted)) transparent;
   }
   .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-  .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgb(var(--rv-muted)); border-radius: 9999px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--rv-copy)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

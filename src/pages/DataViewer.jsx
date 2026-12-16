@@ -255,18 +255,18 @@ export default function DataViewer() {
   };
 
   const getSortIcon = (columnKey) => {
-      if (sortConfig.key !== columnKey) return <ArrowUpDown size={12} className="text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity" />;
-      if (sortConfig.direction === 'asc') return <ArrowUp size={12} className="text-indigo-600 font-bold" />;
-      return <ArrowDown size={12} className="text-indigo-600 font-bold" />;
+      if (sortConfig.key !== columnKey) return <ArrowUpDown size={12} className="text-gray-300 dark:text-muted opacity-0 group-hover:opacity-100 transition-opacity" />;
+      if (sortConfig.direction === 'asc') return <ArrowUp size={12} className="text-indigo-600 dark:text-brand font-bold" />;
+      return <ArrowDown size={12} className="text-indigo-600 dark:text-brand font-bold" />;
   };
 
   const Th = ({ label, columnKey, align = 'left', className = '' }) => (
       <th
-          className={`p-3.5 cursor-pointer hover:bg-slate-100 transition-colors group select-none ${className} ${align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'}`}
+          className={`p-3.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-raised transition-colors group select-none ${className} ${align === 'right' ? 'text-right' : align === 'center' ? 'text-center' : 'text-left'}`}
           onClick={() => requestSort(columnKey)}
       >
           <div className={`flex items-center gap-1.5 ${align === 'right' ? 'justify-end' : align === 'center' ? 'justify-center' : 'justify-start'}`}>
-              <span className={sortConfig.key === columnKey ? 'text-indigo-700 font-extrabold' : ''}>{label}</span>
+              <span className={sortConfig.key === columnKey ? 'text-indigo-700 dark:text-brand font-extrabold' : ''}>{label}</span>
               {getSortIcon(columnKey)}
           </div>
       </th>
@@ -276,13 +276,13 @@ export default function DataViewer() {
     <div className="flex-1 w-full flex flex-col gap-6 pb-12 animate-in fade-in duration-500">
 
         {/* Top Header & Export */}
-        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="bg-white dark:bg-panel p-6 rounded-xl shadow-md border border-gray-200 dark:border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-                <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2 mb-1">
-                    <Database size={20} className="text-indigo-600" />
+                <h2 className="text-xl font-bold text-gray-900 dark:text-ink flex items-center gap-2 mb-1">
+                    <Database size={20} className="text-indigo-600 dark:text-brand" />
                     Pelihat Data Pasaran
                 </h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-muted">
                     Tapis mengikut negeri dan daerah, cari mengikut kata kunci, serta eksport rekod data sewa rasmi.
                 </p>
             </div>
@@ -291,7 +291,7 @@ export default function DataViewer() {
                 type="button"
                 onClick={exportToCSV}
                 disabled={sortedData.length === 0}
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 text-white px-5 py-2.5 rounded-lg font-semibold transition-all shadow-xs shrink-0 cursor-pointer disabled:cursor-not-allowed"
+                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 dark:disabled:bg-raised disabled:text-slate-400 dark:disabled:text-muted text-white px-5 py-2.5 rounded-lg font-semibold transition-all shadow-xs shrink-0 cursor-pointer disabled:cursor-not-allowed"
                 title={sortedData.length === 0 ? "Tiada data untuk dieksport" : `Eksport ${sortedData.length.toLocaleString()} rekod ke CSV`}
             >
                 <FileSpreadsheet size={18} />
@@ -303,9 +303,9 @@ export default function DataViewer() {
         <div className="flex flex-col lg:flex-row gap-6 items-start h-full">
 
             {/* Filter Sidebar */}
-            <div className="w-full lg:w-80 bg-white p-5 rounded-xl shadow-md border border-gray-200 shrink-0 sticky top-24">
-                <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wide flex items-center gap-2 mb-4 border-b border-gray-100 pb-3">
-                    <Filter size={15} className="text-indigo-600" />
+            <div className="w-full lg:w-80 bg-white dark:bg-panel p-5 rounded-xl shadow-md border border-gray-200 dark:border-line shrink-0 sticky top-24">
+                <h3 className="text-xs font-bold text-gray-900 dark:text-ink uppercase tracking-wide flex items-center gap-2 mb-4 border-b border-gray-100 dark:border-line pb-3">
+                    <Filter size={15} className="text-indigo-600 dark:text-brand" />
                     Penapis Data Penyenaraian
                 </h3>
 
@@ -321,11 +321,11 @@ export default function DataViewer() {
                     {/* Negeri Selector (Required) */}
                     <div>
                         <div className="flex items-center justify-between mb-1">
-                            <label className="block text-xs font-bold text-gray-700 uppercase">
-                                Negeri <span className="text-rose-500">*</span>
+                            <label className="block text-xs font-bold text-gray-700 dark:text-copy uppercase">
+                                Negeri <span className="text-rose-500 dark:text-rose-300">*</span>
                             </label>
                             {!filters.state && (
-                                <span className="text-[10px] text-amber-600 font-semibold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60">
+                                <span className="text-[10px] text-amber-600 dark:text-amber-300 font-semibold bg-amber-50 dark:bg-amber-950 px-1.5 py-0.5 rounded border border-amber-200/60 dark:border-amber-800/60">
                                     Wajib Dipilih
                                 </span>
                             )}
@@ -333,7 +333,7 @@ export default function DataViewer() {
                         <select
                             value={filters.state}
                             onChange={handleStateChange}
-                            className="w-full text-sm p-2.5 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 outline-none text-gray-900"
+                            className="w-full text-sm p-2.5 border border-gray-300 dark:border-line rounded-md bg-white dark:bg-panel focus:ring-2 focus:ring-indigo-500 dark:focus:ring-focus outline-none text-gray-900 dark:text-ink"
                         >
                             <option value="">-- Pilih Negeri --</option>
                             {Object.keys(dataOptions.locationTree).sort().map(s => (
@@ -344,14 +344,14 @@ export default function DataViewer() {
 
                     {/* Daerah Selector */}
                     <div>
-                        <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                        <label className="block text-xs font-bold text-gray-700 dark:text-copy uppercase mb-1">
                             Daerah
                         </label>
                         <select
                             value={filters.district}
                             onChange={handleDistrictChange}
                             disabled={!filters.state}
-                            className="w-full text-sm p-2.5 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 outline-none disabled:bg-slate-100 disabled:text-gray-400 text-gray-900"
+                            className="w-full text-sm p-2.5 border border-gray-300 dark:border-line rounded-md bg-white dark:bg-panel focus:ring-2 focus:ring-indigo-500 dark:focus:ring-focus outline-none disabled:bg-slate-100 dark:disabled:bg-raised disabled:text-gray-400 dark:disabled:text-muted text-gray-900 dark:text-ink"
                         >
                             <option value="">{filters.state ? "Semua Daerah" : "-- Pilih Negeri Dahulu --"}</option>
                             {districtList.map(d => (
@@ -363,31 +363,31 @@ export default function DataViewer() {
                     {/* Jenis Hartanah Checkbox List */}
                     <div>
                         <div className="flex items-center justify-between mb-1">
-                            <label className="block text-xs font-bold text-gray-700 uppercase flex items-center gap-1">
-                                <CheckSquare size={12} className="text-gray-500" />
+                            <label className="block text-xs font-bold text-gray-700 dark:text-copy uppercase flex items-center gap-1">
+                                <CheckSquare size={12} className="text-gray-500 dark:text-muted" />
                                 Jenis Hartanah
                             </label>
-                            <span className="text-[10px] text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">
+                            <span className="text-[10px] text-indigo-600 dark:text-brand font-bold bg-indigo-50 dark:bg-indigo-950 px-1.5 py-0.5 rounded border border-indigo-100 dark:border-indigo-800">
                                 {filters.houseType.length} Dipilih
                             </span>
                         </div>
 
-                        <div className={`border border-gray-300 rounded-md bg-slate-50/50 p-2 h-[180px] overflow-y-auto space-y-1 custom-scrollbar ${!filters.district ? 'opacity-60' : ''}`}>
+                        <div className={`border border-gray-300 dark:border-line rounded-md bg-slate-50/50 dark:bg-subtle/50 p-2 h-[180px] overflow-y-auto space-y-1 custom-scrollbar ${!filters.district ? 'opacity-60' : ''}`}>
                             {!filters.district && (
-                                <p className="text-xs text-gray-400 text-center mt-14 italic px-2">
+                                <p className="text-xs text-gray-400 dark:text-muted text-center mt-14 italic px-2">
                                     Pilih daerah untuk melihat jenis hartanah yang wujud
                                 </p>
                             )}
 
                             {filters.district && availableTypes.length > 0 && (
-                                <label className="flex items-start gap-2.5 p-1.5 rounded-md transition-colors hover:bg-indigo-50 cursor-pointer border-b border-gray-200 mb-1 pb-2">
+                                <label className="flex items-start gap-2.5 p-1.5 rounded-md transition-colors hover:bg-indigo-50 dark:hover:bg-indigo-950 cursor-pointer border-b border-gray-200 dark:border-line mb-1 pb-2">
                                     <input
                                         type="checkbox"
                                         checked={isAllSelected}
                                         onChange={handleSelectAll}
-                                        className="mt-0.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                                        className="mt-0.5 rounded border-gray-300 dark:border-line text-indigo-600 dark:text-brand focus:ring-indigo-500 dark:focus:ring-focus w-4 h-4 cursor-pointer"
                                     />
-                                    <span className="text-xs font-bold text-indigo-800">
+                                    <span className="text-xs font-bold text-indigo-800 dark:text-brand">
                                         Pilih Semua Jenis ({availableTypes.length})
                                     </span>
                                 </label>
@@ -400,15 +400,15 @@ export default function DataViewer() {
                                 return (
                                     <label
                                         key={type}
-                                        className="flex items-start gap-2.5 p-1.5 rounded-md transition-colors hover:bg-white cursor-pointer"
+                                        className="flex items-start gap-2.5 p-1.5 rounded-md transition-colors hover:bg-white dark:hover:bg-raised cursor-pointer"
                                     >
                                         <input
                                             type="checkbox"
                                             checked={isChecked}
                                             onChange={() => handleTypeToggle(type)}
-                                            className="mt-0.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                                            className="mt-0.5 rounded border-gray-300 dark:border-line text-indigo-600 dark:text-brand focus:ring-indigo-500 dark:focus:ring-focus w-4 h-4 cursor-pointer"
                                         />
-                                        <span className={`text-xs leading-tight ${isChecked ? 'text-indigo-700 font-semibold' : 'text-gray-700'}`}>
+                                        <span className={`text-xs leading-tight ${isChecked ? 'text-indigo-700 dark:text-brand font-semibold' : 'text-gray-700 dark:text-copy'}`}>
                                             {type}
                                         </span>
                                     </label>
@@ -424,7 +424,7 @@ export default function DataViewer() {
                         disabled={loading || !filters.state}
                         className={`w-full mt-3 font-bold py-3 rounded-lg shadow-xs transition-all flex items-center justify-center gap-2 text-sm ${
                             !filters.state
-                                ? 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300/60'
+                                ? 'bg-slate-200 dark:bg-raised text-slate-400 dark:text-muted cursor-not-allowed border border-slate-300/60 dark:border-line/60'
                                 : loading
                                 ? 'bg-indigo-400 text-white cursor-wait'
                                 : 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer hover:shadow-md'
@@ -435,8 +435,8 @@ export default function DataViewer() {
                     </button>
 
                     {!filters.state && (
-                        <p className="text-[11px] text-slate-400 text-center leading-tight flex items-center justify-center gap-1">
-                            <AlertCircle size={12} className="text-amber-500 shrink-0" />
+                        <p className="text-[11px] text-slate-400 dark:text-muted text-center leading-tight flex items-center justify-center gap-1">
+                            <AlertCircle size={12} className="text-amber-500 dark:text-amber-300 shrink-0" />
                             Pilih Negeri untuk mengelakkan muat turun data tanpa batasan.
                         </p>
                     )}
@@ -444,25 +444,25 @@ export default function DataViewer() {
             </div>
 
             {/* Table & Controls Section */}
-            <div className="w-full lg:flex-1 bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden flex flex-col min-h-[560px]">
+            <div className="w-full lg:flex-1 bg-white dark:bg-panel rounded-xl shadow-md border border-gray-200 dark:border-line overflow-hidden flex flex-col min-h-[560px]">
 
                 {/* Instant Search Bar & Records Count */}
-                <div className="p-4 bg-slate-50/80 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                <div className="p-4 bg-slate-50/80 dark:bg-subtle/80 border-b border-gray-200 dark:border-line flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
                     <div className="relative flex-1 max-w-md">
-                        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-muted pointer-events-none" />
                         <input
                             type="text"
                             value={searchTerm}
                             onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                             placeholder={hasPropertyName || hasAddress ? "Cari nama hartanah, alamat, atau jenis..." : "Cari jenis hartanah, daerah, atau perabot..."}
                             disabled={data.length === 0}
-                            className="w-full text-xs sm:text-sm pl-9 pr-8 py-2 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 outline-none disabled:bg-gray-100 disabled:text-gray-400 transition-all"
+                            className="w-full text-xs sm:text-sm pl-9 pr-8 py-2 border border-gray-300 dark:border-line rounded-lg bg-white dark:bg-panel focus:ring-2 focus:ring-indigo-500 dark:focus:ring-focus outline-none disabled:bg-gray-100 dark:disabled:bg-raised disabled:text-gray-400 dark:disabled:text-muted transition-all"
                         />
                         {searchTerm && (
                             <button
                                 type="button"
                                 onClick={() => { setSearchTerm(''); setCurrentPage(1); }}
-                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5 rounded-full hover:bg-gray-100"
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-muted hover:text-gray-600 dark:hover:text-copy p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-raised"
                                 title="Padamkan Carian"
                             >
                                 <X size={14} />
@@ -470,30 +470,30 @@ export default function DataViewer() {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 shrink-0">
+                    <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 dark:text-muted shrink-0">
                         {data.length > 0 && (
-                            <span className="font-medium text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-2xs">
+                            <span className="font-medium text-slate-700 dark:text-copy bg-white dark:bg-panel px-2.5 py-1 rounded-md border border-slate-200 dark:border-line shadow-2xs">
                                 {searchTerm ? (
                                     <>
-                                        Menjumpai <strong className="text-indigo-600">{sortedData.length.toLocaleString()}</strong> daripada {data.length.toLocaleString()} rekod
+                                        Menjumpai <strong className="text-indigo-600 dark:text-brand">{sortedData.length.toLocaleString()}</strong> daripada {data.length.toLocaleString()} rekod
                                     </>
                                 ) : (
                                     <>
-                                        Jumlah: <strong className="text-slate-900">{data.length.toLocaleString()}</strong> rekod dimuat turun
+                                        Jumlah: <strong className="text-slate-900 dark:text-ink">{data.length.toLocaleString()}</strong> rekod dimuat turun
                                     </>
                                 )}
                             </span>
                         )}
 
                         <div className="flex items-center gap-1.5">
-                            <label htmlFor="rows" className="font-semibold text-slate-500 uppercase text-[10px] tracking-wider">
+                            <label htmlFor="rows" className="font-semibold text-slate-500 dark:text-muted uppercase text-[10px] tracking-wider">
                                 Baris:
                             </label>
                             <select
                                 id="rows"
                                 value={rowsPerPage}
                                 onChange={handleRowsChange}
-                                className="border border-gray-300 rounded-md px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-indigo-500 bg-white font-medium"
+                                className="border border-gray-300 dark:border-line rounded-md px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-indigo-500 dark:focus:ring-focus bg-white dark:bg-panel font-medium"
                             >
                                 <option value={20}>20</option>
                                 <option value={50}>50</option>
@@ -507,8 +507,8 @@ export default function DataViewer() {
                 {/* Main Table */}
                 <div className="overflow-x-auto flex-1 max-h-[640px] custom-scrollbar">
                     <table className={`w-full text-left border-collapse ${visibleColCount > 9 ? 'min-w-[1100px]' : 'min-w-[880px]'}`}>
-                        <thead className="sticky top-0 z-10 bg-slate-50 shadow-2xs">
-                            <tr className="border-b border-gray-200 text-[11px] uppercase tracking-wider text-gray-500 font-bold whitespace-nowrap">
+                        <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-subtle shadow-2xs">
+                            <tr className="border-b border-gray-200 dark:border-line text-[11px] uppercase tracking-wider text-gray-500 dark:text-muted font-bold whitespace-nowrap">
                                 <Th label="Tarikh Ekstrak" columnKey="extract_date" />
                                 <Th label="Jenis Hartanah" columnKey="standard_type" />
                                 {hasPropertyName && <Th label="Nama Hartanah" columnKey="property_name" className="min-w-[180px]" />}
@@ -523,14 +523,14 @@ export default function DataViewer() {
                                 {hasStrata && <Th label="Strata" columnKey="strata" />}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-100 text-xs sm:text-sm">
+                        <tbody className="divide-y divide-gray-100 dark:divide-line text-xs sm:text-sm">
                             {/* Error State */}
                             {error && !loading && (
                                 <tr>
-                                    <td colSpan={visibleColCount} className="p-16 text-center text-rose-600 bg-rose-50/30">
-                                        <AlertCircle size={44} className="mx-auto mb-3 text-rose-500" />
-                                        <p className="text-base font-bold text-rose-900">Ralat Memuatkan Data</p>
-                                        <p className="text-xs text-rose-700 mt-1 max-w-md mx-auto">{error}</p>
+                                    <td colSpan={visibleColCount} className="p-16 text-center text-rose-600 dark:text-rose-300 bg-rose-50/30 dark:bg-rose-950/30">
+                                        <AlertCircle size={44} className="mx-auto mb-3 text-rose-500 dark:text-rose-300" />
+                                        <p className="text-base font-bold text-rose-900 dark:text-rose-300">Ralat Memuatkan Data</p>
+                                        <p className="text-xs text-rose-700 dark:text-rose-300 mt-1 max-w-md mx-auto">{error}</p>
                                     </td>
                                 </tr>
                             )}
@@ -538,10 +538,10 @@ export default function DataViewer() {
                             {/* Initial State (Not Yet Searched) */}
                             {!lastQuery && !loading && !error && (
                                 <tr>
-                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-400">
-                                        <Database size={44} className="mx-auto mb-3 text-slate-300" />
-                                        <p className="text-base font-bold text-slate-700">Pilih Penapis untuk Memulakan</p>
-                                        <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-400 dark:text-muted">
+                                        <Database size={44} className="mx-auto mb-3 text-slate-300 dark:text-muted" />
+                                        <p className="text-base font-bold text-slate-700 dark:text-copy">Pilih Penapis untuk Memulakan</p>
+                                        <p className="text-xs text-slate-500 dark:text-muted mt-1 max-w-md mx-auto">
                                             Sila pilih sekurang-kurangnya sebuah <strong>Negeri</strong> pada panel di sebelah kiri, kemudian klik butang <strong>"Dapatkan Data"</strong> untuk mengisi jadual.
                                         </p>
                                     </td>
@@ -551,10 +551,10 @@ export default function DataViewer() {
                             {/* Searched but 0 rows returned from DB */}
                             {lastQuery && data.length === 0 && !loading && !error && (
                                 <tr>
-                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-500">
-                                        <Search size={44} className="mx-auto mb-3 text-amber-400" />
-                                        <p className="text-base font-bold text-slate-800">Tiada Rekod Penyenaraian Ditemui</p>
-                                        <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-500 dark:text-muted">
+                                        <Search size={44} className="mx-auto mb-3 text-amber-400 dark:text-amber-300" />
+                                        <p className="text-base font-bold text-slate-800 dark:text-ink">Tiada Rekod Penyenaraian Ditemui</p>
+                                        <p className="text-xs text-slate-500 dark:text-muted mt-1 max-w-md mx-auto">
                                             Tiada rekod data yang sepadan dengan pilihan ({lastQuery.state}{lastQuery.district ? ` • ${lastQuery.district}` : ''}). Sila cuba daerah atau jenis hartanah lain.
                                         </p>
                                     </td>
@@ -564,16 +564,16 @@ export default function DataViewer() {
                             {/* Data loaded, but client-side search query returned 0 rows */}
                             {data.length > 0 && sortedData.length === 0 && !loading && !error && (
                                 <tr>
-                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-500">
-                                        <Filter size={44} className="mx-auto mb-3 text-slate-300" />
-                                        <p className="text-base font-bold text-slate-800">Tiada Hasil Padanan Carian</p>
-                                        <p className="text-xs text-slate-500 mt-1">
+                                    <td colSpan={visibleColCount} className="p-16 text-center text-slate-500 dark:text-muted">
+                                        <Filter size={44} className="mx-auto mb-3 text-slate-300 dark:text-muted" />
+                                        <p className="text-base font-bold text-slate-800 dark:text-ink">Tiada Hasil Padanan Carian</p>
+                                        <p className="text-xs text-slate-500 dark:text-muted mt-1">
                                             Tiada rekod sepadan dengan kata kunci <em>"{searchTerm}"</em>.
                                         </p>
                                         <button
                                             type="button"
                                             onClick={() => { setSearchTerm(''); setCurrentPage(1); }}
-                                            className="mt-3 px-3.5 py-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors border border-indigo-200/60"
+                                            className="mt-3 px-3.5 py-1.5 text-xs font-semibold text-indigo-600 dark:text-brand bg-indigo-50 dark:bg-indigo-950 hover:bg-indigo-100 dark:hover:bg-indigo-950 rounded-lg transition-colors border border-indigo-200/60 dark:border-indigo-800/60"
                                         >
                                             Padamkan Carian Teks
                                         </button>
@@ -584,64 +584,64 @@ export default function DataViewer() {
                             {/* Loading State */}
                             {loading && (
                                 <tr>
-                                    <td colSpan={visibleColCount} className="p-16 text-center text-indigo-600">
-                                        <Loader2 size={44} className="mx-auto mb-3 animate-spin text-indigo-500" />
-                                        <p className="text-base font-bold text-slate-800">Mengambil Rekod Pangkalan Data...</p>
-                                        <p className="text-xs text-slate-500 mt-1">Menyusun baris mengikut tarikh terkini.</p>
+                                    <td colSpan={visibleColCount} className="p-16 text-center text-indigo-600 dark:text-brand">
+                                        <Loader2 size={44} className="mx-auto mb-3 animate-spin text-indigo-500 dark:text-brand" />
+                                        <p className="text-base font-bold text-slate-800 dark:text-ink">Mengambil Rekod Pangkalan Data...</p>
+                                        <p className="text-xs text-slate-500 dark:text-muted mt-1">Menyusun baris mengikut tarikh terkini.</p>
                                     </td>
                                 </tr>
                             )}
 
                             {/* Data Rows */}
                             {!loading && !error && currentTableData.map((row, idx) => (
-                                <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                                    <td className="p-3.5 whitespace-nowrap text-gray-600 font-medium text-xs">
+                                <tr key={idx} className="hover:bg-slate-50/80 dark:hover:bg-raised/80 transition-colors">
+                                    <td className="p-3.5 whitespace-nowrap text-gray-600 dark:text-copy font-medium text-xs">
                                         {row.extract_date || '-'}
                                     </td>
-                                    <td className="p-3.5 whitespace-nowrap text-gray-800 font-medium">
+                                    <td className="p-3.5 whitespace-nowrap text-gray-800 dark:text-ink font-medium">
                                         {row.standard_type || '-'}
                                     </td>
                                     {hasPropertyName && (
-                                      <td className="p-3.5 text-gray-900 min-w-[180px] max-w-[240px]">
+                                      <td className="p-3.5 text-gray-900 dark:text-ink min-w-[180px] max-w-[240px]">
                                           <p className="font-semibold line-clamp-2 leading-tight" title={row.property_name}>
                                               {row.property_name || '-'}
                                           </p>
                                       </td>
                                     )}
                                     {hasAddress && (
-                                      <td className="p-3.5 text-gray-600 min-w-[220px] max-w-[280px]">
-                                          <p className="line-clamp-2 leading-tight text-xs text-slate-700" title={row.address}>
+                                      <td className="p-3.5 text-gray-600 dark:text-copy min-w-[220px] max-w-[280px]">
+                                          <p className="line-clamp-2 leading-tight text-xs text-slate-700 dark:text-copy" title={row.address}>
                                               {row.address || '-'}
                                           </p>
-                                          <p className="text-[10px] text-slate-400 font-medium mt-0.5 truncate">
+                                          <p className="text-[10px] text-slate-400 dark:text-muted font-medium mt-0.5 truncate">
                                               {row.district}, {row.state} {row.strata && row.strata !== 'N/A' ? `• ${row.strata}` : ''}
                                           </p>
                                       </td>
                                     )}
-                                    <td className="p-3.5 text-right font-extrabold text-indigo-600 whitespace-nowrap">
+                                    <td className="p-3.5 text-right font-extrabold text-indigo-600 dark:text-brand whitespace-nowrap">
                                         RM {parseNumeric(row.rent_price) > 0 ? parseNumeric(row.rent_price).toLocaleString() : 'N/A'}
                                     </td>
-                                    <td className="p-3.5 text-right text-gray-600 whitespace-nowrap">
+                                    <td className="p-3.5 text-right text-gray-600 dark:text-copy whitespace-nowrap">
                                         {parseNumeric(row.size_sqft) > 0 ? `${parseNumeric(row.size_sqft).toLocaleString()} kp` : 'N/A'}
                                     </td>
-                                    <td className="p-3.5 text-center text-gray-700 whitespace-nowrap font-medium">
+                                    <td className="p-3.5 text-center text-gray-700 dark:text-copy whitespace-nowrap font-medium">
                                         {row.no_of_bedroom !== 'N/A' && row.no_of_bedroom !== null ? `${row.no_of_bedroom}` : '-'}
                                     </td>
-                                    <td className="p-3.5 text-center text-gray-700 whitespace-nowrap font-medium">
+                                    <td className="p-3.5 text-center text-gray-700 dark:text-copy whitespace-nowrap font-medium">
                                         {row.no_of_bathroom !== 'N/A' && row.no_of_bathroom !== null ? `${row.no_of_bathroom}` : '-'}
                                     </td>
                                     <td className="p-3.5 whitespace-nowrap">
                                         {row.furnishing && row.furnishing !== 'N/A' ? (
-                                            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px] uppercase font-bold tracking-wide border border-slate-200">
+                                            <span className="px-2 py-0.5 bg-slate-100 dark:bg-raised text-slate-700 dark:text-copy rounded text-[10px] uppercase font-bold tracking-wide border border-slate-200 dark:border-line">
                                                 {row.furnishing}
                                             </span>
                                         ) : (
-                                            <span className="text-gray-400">-</span>
+                                            <span className="text-gray-400 dark:text-muted">-</span>
                                         )}
                                     </td>
-                                    <td className="p-3.5 whitespace-nowrap text-gray-600 text-xs">{row.state || '-'}</td>
-                                    <td className="p-3.5 whitespace-nowrap text-gray-600 text-xs">{row.district || '-'}</td>
-                                    {hasStrata && <td className="p-3.5 whitespace-nowrap text-gray-500 text-xs">{row.strata || '-'}</td>}
+                                    <td className="p-3.5 whitespace-nowrap text-gray-600 dark:text-copy text-xs">{row.state || '-'}</td>
+                                    <td className="p-3.5 whitespace-nowrap text-gray-600 dark:text-copy text-xs">{row.district || '-'}</td>
+                                    {hasStrata && <td className="p-3.5 whitespace-nowrap text-gray-500 dark:text-muted text-xs">{row.strata || '-'}</td>}
                                 </tr>
                             ))}
                         </tbody>
@@ -650,14 +650,14 @@ export default function DataViewer() {
 
                 {/* Pagination & Footer */}
                 {data.length > 0 && !loading && !error && (
-                    <div className="bg-slate-50 border-t border-gray-200 p-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <div className="bg-slate-50 dark:bg-subtle border-t border-gray-200 dark:border-line p-3.5 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
 
-                        <div className="text-xs text-slate-600 font-medium">
-                            Menunjukkan <strong className="text-slate-900">{sortedData.length === 0 ? 0 : startIndex + 1}</strong> hingga{' '}
-                            <strong className="text-slate-900">{Math.min(endIndex, sortedData.length)}</strong> daripada{' '}
-                            <strong className="text-slate-900">{sortedData.length.toLocaleString()}</strong> entri
+                        <div className="text-xs text-slate-600 dark:text-copy font-medium">
+                            Menunjukkan <strong className="text-slate-900 dark:text-ink">{sortedData.length === 0 ? 0 : startIndex + 1}</strong> hingga{' '}
+                            <strong className="text-slate-900 dark:text-ink">{Math.min(endIndex, sortedData.length)}</strong> daripada{' '}
+                            <strong className="text-slate-900 dark:text-ink">{sortedData.length.toLocaleString()}</strong> entri
                             {searchTerm && filteredData.length < data.length && (
-                                <span className="text-slate-400 ml-1">
+                                <span className="text-slate-400 dark:text-muted ml-1">
                                     (ditapis daripada {data.length.toLocaleString()} jumlah rekod)
                                 </span>
                             )}
@@ -668,19 +668,19 @@ export default function DataViewer() {
                                 type="button"
                                 onClick={handlePrevPage}
                                 disabled={currentPage === 1}
-                                className="p-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
+                                className="p-1.5 rounded-lg border border-gray-300 dark:border-line bg-white dark:bg-panel text-gray-700 dark:text-copy hover:bg-gray-100 dark:hover:bg-raised disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-panel transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
                                 title="Halaman Sebelumnya"
                             >
                                 <ChevronLeft size={16} />
                             </button>
-                            <span className="text-xs font-semibold text-slate-700 px-2">
+                            <span className="text-xs font-semibold text-slate-700 dark:text-copy px-2">
                                 Halaman {currentPage} / {totalPages}
                             </span>
                             <button
                                 type="button"
                                 onClick={handleNextPage}
                                 disabled={currentPage === totalPages}
-                                className="p-1.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
+                                className="p-1.5 rounded-lg border border-gray-300 dark:border-line bg-white dark:bg-panel text-gray-700 dark:text-copy hover:bg-gray-100 dark:hover:bg-raised disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-panel transition-colors cursor-pointer disabled:cursor-not-allowed shadow-2xs"
                                 title="Halaman Seterusnya"
                             >
                                 <ChevronRight size={16} />

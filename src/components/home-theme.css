@@ -1,0 +1,91 @@
+.rv-home-map {
+  --rv-map-price-1: #dbeafe;
+  --rv-map-price-2: #bfdbfe;
+  --rv-map-price-3: #93c5fd;
+  --rv-map-price-4: #60a5fa;
+  --rv-map-price-5: #3b82f6;
+  --rv-map-ratio-1: #c7d2fe;
+  --rv-map-ratio-2: #a5b4fc;
+  --rv-map-ratio-3: #818cf8;
+  --rv-map-ratio-4: #6366f1;
+  --rv-map-no-data: #f1f5f9;
+  --rv-map-no-data-border: #94a3b8;
+  --rv-map-border: #64748b;
+  --rv-map-depth: #1e293b;
+  --rv-map-active: #2dd4bf;
+  --rv-map-highlight: #ffffff;
+  --rv-map-beacon: #4f46e5;
+  --rv-map-hotspot: #be123c;
+  --rv-map-focus: #1e1b4b;
+}
+
+html[data-theme='dark'] .rv-home-map {
+  --rv-map-price-1: #27436c;
+  --rv-map-price-2: #31588c;
+  --rv-map-price-3: #3774bb;
+  --rv-map-price-4: #5898de;
+  --rv-map-price-5: #82b9fa;
+  --rv-map-ratio-1: #373e72;
+  --rv-map-ratio-2: #4b538d;
+  --rv-map-ratio-3: #636cc2;
+  --rv-map-ratio-4: #8d99f1;
+  --rv-map-no-data: #273246;
+  --rv-map-no-data-border: #77879d;
+  --rv-map-border: #939fc4;
+  --rv-map-depth: #020617;
+  --rv-map-active: #268d85;
+  --rv-map-highlight: #e0f2fe;
+  --rv-map-beacon: #a5b4fc;
+  --rv-map-hotspot: #fda4af;
+  --rv-map-focus: #f8fafc;
+}
+
+.rv-home-map-district:focus-visible {
+  stroke: var(--rv-map-focus);
+  stroke-width: 2;
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.rv-map-hotspot-ring {
+  fill: none;
+  stroke: var(--rv-map-hotspot);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.8;
+  animation: rv-map-hotspot-pulse 3.15s ease-out infinite;
+}
+
+@keyframes rv-map-hotspot-pulse {
+  0% { transform: scale(0.9); opacity: 0.95; }
+  35% { opacity: 0.8; }
+  85%, 100% { transform: scale(1.75); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-map-hotspot-ring {
+    animation: none;
+  }
+}
+
+.rv-home-skyline {
+  --rv-skyline-far-hills: #0f766e;
+  --rv-skyline-haze: #94a3b8;
+  --rv-skyline-far-apartments: #6366f1;
+  --rv-skyline-horizon: #cbd5e1;
+  --rv-skyline-apartments: #4f46e5;
+  --rv-skyline-neighborhood: #0d9488;
+  --rv-skyline-architecture-detail: #ffffff;
+  --rv-skyline-windows: #fde68a;
+}
+
+html[data-theme='dark'] .rv-home-skyline {
+  --rv-skyline-far-hills: #56849a;
+  --rv-skyline-haze: #46567a;
+  --rv-skyline-far-apartments: #818cf8;
+  --rv-skyline-horizon: #516287;
+  --rv-skyline-apartments: #8791d1;
+  --rv-skyline-neighborhood: #4a9b99;
+  --rv-skyline-architecture-detail: #788aaf;
+  --rv-skyline-windows: #b7a584;
+}

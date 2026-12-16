@@ -5,8 +5,8 @@ import jataNegaraLogo from '../assets/jata-negara.png';
 
 function Footer() {
   return (
-    <div className="relative z-10 border-t border-slate-900/10 bg-[#f8fafc]/90 backdrop-blur-sm">
-      <footer className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6 text-slate-600">
+    <div className="relative z-10 border-t border-slate-900/10 dark:border-line bg-[#f8fafc]/90 dark:bg-page/90 backdrop-blur-sm">
+      <footer className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6 text-slate-600 dark:text-copy">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10">
 
           {/* Left Brand & NBDAC Seal */}
@@ -18,16 +18,16 @@ function Footer() {
                 className="h-10 w-auto object-contain shrink-0"
               />
               <div>
-                <p className="text-sm font-extrabold text-slate-900 leading-tight">
+                <p className="text-sm font-extrabold text-slate-900 dark:text-ink leading-tight">
                   Kementerian Ekonomi
                 </p>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-slate-500 dark:text-muted">
                   Jabatan Statistik Malaysia
                 </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
+            <p className="text-xs text-slate-500 dark:text-muted leading-relaxed max-w-xs">
               Platform pemantauan kadar sewa dan kemampuan kediaman Malaysia berasaskan data DOSM HIES &amp; NAPIC.
             </p>
 
@@ -115,29 +115,29 @@ function Footer() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {/* MODUL */}
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-muted mb-4">
                   Modul
                 </p>
                 <nav aria-label="Modul RentVision" className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
-                  <Link to="/" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Laman Utama
                   </Link>
-                  <Link to="/overview" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/overview" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Gambaran Kebangsaan
                   </Link>
-                  <Link to="/comparison" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/comparison" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Perbandingan Sewa
                   </Link>
-                  <Link to="/explorer" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/explorer" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Teroka Pasaran
                   </Link>
-                  <Link to="/forecasting" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/forecasting" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Peramal AI
                   </Link>
-                  <Link to="/dataviewer" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/dataviewer" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Penjelajah Data
                   </Link>
-                  <Link to="/technical-note" className="hover:text-indigo-700 font-medium transition-colors">
+                  <Link to="/technical-note" className="hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors">
                     Nota Teknikal
                   </Link>
                 </nav>
@@ -145,7 +145,7 @@ function Footer() {
 
               {/* SUMBER DATA */}
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-muted mb-4">
                   Sumber Data
                 </p>
                 <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
@@ -162,10 +162,10 @@ function Footer() {
                       href={ext.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-indigo-700 font-medium transition-colors"
+                      className="inline-flex items-center gap-1 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium transition-colors"
                     >
                       <span>{ext.label}</span>
-                      <ArrowUpRight size={11} className="text-slate-400 shrink-0" />
+                      <ArrowUpRight size={11} className="text-slate-400 dark:text-muted shrink-0" />
                     </a>
                   ))}
                 </div>
@@ -173,51 +173,51 @@ function Footer() {
             </div>
 
             {/* HUBUNGI */}
-            <div className="pt-6 border-t border-slate-900/10">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">
+            <div className="pt-6 border-t border-slate-900/10 dark:border-line">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-muted mb-4">
                 Hubungi
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-slate-500">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-slate-500 dark:text-muted">
                 <div className="space-y-2">
-                  <p className="inline-flex items-center gap-2 font-bold text-slate-800">
+                  <p className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-ink">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                     Kementerian Ekonomi
                   </p>
                   <p className="inline-flex items-start gap-2 leading-relaxed">
-                    <MapPin size={13} className="text-slate-400 shrink-0 mt-0.5" />
+                    <MapPin size={13} className="text-slate-400 dark:text-muted shrink-0 mt-0.5" />
                     <span>Menara Prisma, No. 26, Persiaran Perdana, Presint 3, 62675 Putrajaya</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span className="inline-flex items-center gap-1.5">
-                      <Phone size={12} className="text-slate-400" /> +603-8090 2094 / 2095
+                      <Phone size={12} className="text-slate-400 dark:text-muted" /> +603-8090 2094 / 2095
                     </span>
                     <a
                       href="mailto:ukk@ekonomi.gov.my"
-                      className="inline-flex items-center gap-1.5 hover:text-indigo-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 hover:text-indigo-700 dark:hover:text-indigo-200 transition-colors"
                     >
-                      <Mail size={12} className="text-slate-400" /> ukk@ekonomi.gov.my
+                      <Mail size={12} className="text-slate-400 dark:text-muted" /> ukk@ekonomi.gov.my
                     </a>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="inline-flex items-center gap-2 font-bold text-slate-800">
+                  <p className="inline-flex items-center gap-2 font-bold text-slate-800 dark:text-ink">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 shrink-0" />
                     Jabatan Statistik Malaysia
                   </p>
                   <p className="inline-flex items-start gap-2 leading-relaxed">
-                    <MapPin size={13} className="text-slate-400 shrink-0 mt-0.5" />
+                    <MapPin size={13} className="text-slate-400 dark:text-muted shrink-0 mt-0.5" />
                     <span>Blok C6 &amp; C7, Kompleks C, Pusat Pentadbiran Kerajaan Persekutuan, 62514 Presint 1, Putrajaya</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <span className="inline-flex items-center gap-1.5">
-                      <Phone size={12} className="text-slate-400" /> +603-8885 7000
+                      <Phone size={12} className="text-slate-400 dark:text-muted" /> +603-8885 7000
                     </span>
                     <a
                       href="mailto:info@dosm.gov.my"
-                      className="inline-flex items-center gap-1.5 hover:text-indigo-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 hover:text-indigo-700 dark:hover:text-indigo-200 transition-colors"
                     >
-                      <Mail size={12} className="text-slate-400" /> info@dosm.gov.my
+                      <Mail size={12} className="text-slate-400 dark:text-muted" /> info@dosm.gov.my
                     </a>
                   </div>
                 </div>
@@ -228,19 +228,19 @@ function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-5 border-t border-slate-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500">
+        <div className="pt-5 border-t border-slate-900/10 dark:border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-muted">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-semibold text-slate-700">
+            <span className="font-semibold text-slate-700 dark:text-copy">
               © 2026 Jabatan Statistik Malaysia, Kementerian Ekonomi · RentVision
             </span>
-            <span className="text-slate-300">·</span>
+            <span className="text-slate-300 dark:text-muted">·</span>
             <span>Powered by NBDAC</span>
           </div>
 
           <div className="flex items-center gap-4">
             <Link
               to="/technical-note"
-              className="font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="font-semibold text-indigo-600 dark:text-brand hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors"
             >
               Nota Teknikal
             </Link>
@@ -248,7 +248,7 @@ function Footer() {
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Kembali ke atas"
-              className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-slate-900/10 text-slate-500 hover:text-indigo-700 hover:border-indigo-300 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-slate-900/10 dark:border-line text-slate-500 dark:text-muted hover:text-indigo-700 dark:hover:text-indigo-200 hover:border-indigo-300 dark:hover:border-indigo-800 transition-colors cursor-pointer"
             >
               <ArrowUp size={13} />
             </button>

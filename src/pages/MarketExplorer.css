@@ -1,0 +1,40 @@
+.market-map .mapboxgl-popup-content,
+.market-map .mapboxgl-ctrl-group {
+  @apply bg-panel text-ink;
+}
+
+.market-map .mapboxgl-popup-tip {
+  border-color: transparent;
+}
+
+.market-map .mapboxgl-popup-anchor-top .mapboxgl-popup-tip,
+.market-map .mapboxgl-popup-anchor-top-left .mapboxgl-popup-tip,
+.market-map .mapboxgl-popup-anchor-top-right .mapboxgl-popup-tip {
+  @apply border-b-panel;
+}
+
+.market-map .mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip,
+.market-map .mapboxgl-popup-anchor-bottom-left .mapboxgl-popup-tip,
+.market-map .mapboxgl-popup-anchor-bottom-right .mapboxgl-popup-tip {
+  @apply border-t-panel;
+}
+
+.market-map .mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
+  @apply border-r-panel;
+}
+
+.market-map .mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
+  @apply border-l-panel;
+}
+
+[data-theme='dark'] .market-map .mapboxgl-ctrl-group button {
+  @apply border-line;
+}
+
+[data-theme='dark'] .market-map .mapboxgl-ctrl-group button:hover {
+  @apply bg-raised;
+}
+
+[data-theme='dark'] .market-map .mapboxgl-ctrl-icon {
+  filter: invert(1);
+}

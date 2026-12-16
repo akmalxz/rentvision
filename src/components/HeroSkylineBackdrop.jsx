@@ -1,4 +1,5 @@
 import React from 'react';
+import './home-theme.css';
 
 function FarHorizonTile({ tileId }) {
   return (
@@ -10,12 +11,12 @@ function FarHorizonTile({ tileId }) {
     >
       <defs>
         <linearGradient id={`farHill-${tileId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0f766e" stopOpacity="0.11" />
-          <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.06" />
+          <stop offset="0%" stopColor="var(--rv-skyline-far-hills)" stopOpacity="0.11" />
+          <stop offset="100%" stopColor="var(--rv-skyline-haze)" stopOpacity="0.06" />
         </linearGradient>
         <linearGradient id={`farApt-${tileId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#6366f1" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="var(--rv-skyline-far-apartments)" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="var(--rv-skyline-horizon)" stopOpacity="0.22" />
         </linearGradient>
       </defs>
 
@@ -65,7 +66,7 @@ function FarHorizonTile({ tileId }) {
           <polygon points="914,220 918,62 946,62 950,220" />
           {/* Faceted Crown */}
           <polygon points="918,62 932,20 946,62" />
-          <line x1="932" y1="20" x2="932" y2="62" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1" />
+          <line x1="932" y1="20" x2="932" y2="62" stroke="var(--rv-skyline-architecture-detail)" strokeOpacity="0.45" strokeWidth="1" />
         </g>
       </g>
     </svg>
@@ -110,12 +111,12 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
       >
       <defs>
         <linearGradient id={`condoMid-${tileId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.20" />
-          <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="var(--rv-skyline-apartments)" stopOpacity="0.20" />
+          <stop offset="100%" stopColor="var(--rv-skyline-haze)" stopOpacity="0.28" />
         </linearGradient>
         <linearGradient id={`teresMid-${tileId}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0d9488" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.32" />
+          <stop offset="0%" stopColor="var(--rv-skyline-neighborhood)" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="var(--rv-skyline-horizon)" stopOpacity="0.32" />
         </linearGradient>
       </defs>
 
@@ -138,7 +139,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
       </g>
 
       {/* Balcony lines on apartments & condos */}
-      <g stroke="#ffffff" strokeOpacity="0.58" strokeWidth="1.2">
+      <g stroke="var(--rv-skyline-architecture-detail)" strokeOpacity="0.58" strokeWidth="1.2">
         {[104, 120, 136, 152, 168].map((y) => (
           <React.Fragment key={y}>
             <line x1="34" y1={y} x2="82" y2={y} />
@@ -174,7 +175,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
       </g>
 
       {/* Warm twinkling residential windows */}
-      <g fill="#fde68a">
+      <g fill="var(--rv-skyline-windows)">
         {TWINKLE_WINDOWS.map((w, i) => (
           <g
             key={`tw-${i}`}
@@ -188,7 +189,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
       </g>
 
       {/* Neighborhood Trees & Garden Hedges */}
-      <g fill="#0d9488" fillOpacity="0.17">
+      <g fill="var(--rv-skyline-neighborhood)" fillOpacity="0.17">
         <circle cx="164" cy="180" r="18" />
         <circle cx="436" cy="176" r="20" />
         <circle cx="594" cy="182" r="16" />
@@ -208,7 +209,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
             top: `${(tag.y / 220) * 100}%`,
             animationDelay: tag.delay,
           }}
-          className="absolute -translate-x-1/2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/85 border border-indigo-300/55 text-[10px] font-bold text-indigo-700/90 tabular-nums whitespace-nowrap shadow-2xs animate-tag-float"
+          className="absolute -translate-x-1/2 hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-panel/90 border border-indigo-300/55 dark:border-line text-[10px] font-bold text-indigo-700/90 dark:text-brand tabular-nums whitespace-nowrap shadow-2xs animate-tag-float"
         >
           {tag.label}
         </span>
@@ -258,20 +259,20 @@ function HeroSkylineBackdrop({ activePrice = 0 }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0 overflow-hidden pointer-events-none select-none"
+      className="rv-home-skyline absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
       {/* Base ivory-sky-mint architectural wash (dot-free) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#eef5ff] via-[#ecf8f7] to-[#fbf6ec]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#eef5ff] dark:from-[#121e39] via-[#ecf8f7] dark:via-[#121c30] to-[#fbf6ec] dark:to-page" />
 
       {/* Orbiting translucent ambient sky aurora washes */}
-      <div className="absolute -top-24 -left-24 w-[44vw] h-[44vw] max-w-[620px] max-h-[620px] rounded-full bg-gradient-to-br from-indigo-200/40 via-sky-100/25 to-transparent blur-3xl animate-aurora-1" />
-      <div className="absolute top-[18%] -right-24 w-[40vw] h-[40vw] max-w-[560px] max-h-[560px] rounded-full bg-gradient-to-tl from-teal-200/40 via-emerald-100/25 to-transparent blur-3xl animate-aurora-2" />
+      <div className="absolute -top-24 -left-24 w-[44vw] h-[44vw] max-w-[620px] max-h-[620px] rounded-full bg-gradient-to-br from-indigo-200/40 dark:from-indigo-600/20 via-sky-100/25 dark:via-sky-700/10 to-transparent blur-3xl animate-aurora-1" />
+      <div className="absolute top-[18%] -right-24 w-[40vw] h-[40vw] max-w-[560px] max-h-[560px] rounded-full bg-gradient-to-tl from-teal-200/40 dark:from-teal-700/20 via-emerald-100/25 dark:via-emerald-800/10 to-transparent blur-3xl animate-aurora-2" />
 
-      {/* Warm glowing morning sun */}
+      {/* Soft light source for both the day and night skyline */}
       <div className="absolute top-[4%] right-[14%] w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
         <div className="w-40 h-40 sm:w-52 sm:h-52 rounded-full animate-sun-glow relative">
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-200/75 via-amber-100/40 to-transparent blur-2xl" />
-          <div className="absolute inset-11 rounded-full bg-amber-50/90 blur-md" />
+          <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-200/75 dark:from-indigo-300/15 via-amber-100/40 dark:via-sky-300/10 to-transparent blur-2xl" />
+          <div className="absolute inset-11 rounded-full bg-amber-50/90 dark:bg-slate-300/20 blur-md" />
         </div>
       </div>
 
@@ -282,7 +283,7 @@ function HeroSkylineBackdrop({ activePrice = 0 }) {
       >
         <svg
           viewBox="0 0 240 80"
-          className="absolute top-[9%] left-0 w-44 sm:w-56 text-white/45 animate-cloud-pass-1"
+          className="absolute top-[9%] left-0 w-44 sm:w-56 text-white/45 dark:text-slate-500/10 animate-cloud-pass-1"
           style={{ animationDelay: '-14s' }}
           fill="currentColor"
         >
@@ -291,7 +292,7 @@ function HeroSkylineBackdrop({ activePrice = 0 }) {
 
         <svg
           viewBox="0 0 260 88"
-          className="absolute top-[20%] left-0 w-52 sm:w-64 text-white/35 animate-cloud-pass-2"
+          className="absolute top-[20%] left-0 w-52 sm:w-64 text-white/35 dark:text-slate-500/10 animate-cloud-pass-2"
           style={{ animationDelay: '-38s' }}
           fill="currentColor"
         >
@@ -300,7 +301,7 @@ function HeroSkylineBackdrop({ activePrice = 0 }) {
 
         <svg
           viewBox="0 0 200 68"
-          className="absolute top-[33%] left-0 w-32 sm:w-44 text-white/25 animate-cloud-pass-3"
+          className="absolute top-[33%] left-0 w-32 sm:w-44 text-white/25 dark:text-slate-500/10 animate-cloud-pass-3"
           style={{ animationDelay: '-26s' }}
           fill="currentColor"
         >
@@ -331,7 +332,7 @@ function HeroSkylineBackdrop({ activePrice = 0 }) {
       </div>
 
       {/* Soft upward atmospheric mist so foreground typography stays crisp */}
-      <div className="absolute bottom-0 inset-x-0 h-[110px] sm:h-[130px] bg-gradient-to-t from-white/90 via-white/45 to-transparent" />
+      <div className="absolute bottom-0 inset-x-0 h-[110px] sm:h-[130px] bg-gradient-to-t from-white/90 dark:from-page/90 via-white/45 dark:via-page/45 to-transparent" />
     </div>
   );
 }

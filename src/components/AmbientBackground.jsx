@@ -8,7 +8,7 @@ export default function AmbientBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden dark:opacity-20"
     >
         <div className="absolute -top-40 -right-32 w-[640px] h-[640px] rounded-full bg-gradient-to-br from-indigo-200/25 to-blue-300/18 blur-3xl" />
         <div className="absolute top-1/3 -left-48 w-[560px] h-[560px] rounded-full bg-gradient-to-br from-teal-200/22 to-emerald-200/16 blur-3xl" />

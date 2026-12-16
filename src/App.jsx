@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, NavLink, Navigate } from 'react-router-dom';
-import { HomeIcon, BarChart, Scale, Map, TrendingUp, Database, BookOpen, Menu, X } from 'lucide-react';
+import { HomeIcon, BarChart, Scale, Map, TrendingUp, Database, BookOpen } from 'lucide-react';
 
 import JataNegara from './assets/jata-negara.png';
 
@@ -16,30 +16,31 @@ import TechnicalNote from './pages/TechnicalNote';
 // Shared shells
 import AmbientBackground from './components/AmbientBackground';
 import Footer from './components/Footer';
+import ThemeSelect from './theme/ThemeSelect';
 
 function RentVisionPage({ title, titleAccent, subtitle, badge, children }) {
   return (
     <div className="flex-1 relative overflow-hidden flex flex-col">
-      <section className="relative flex-1 min-h-[calc(100vh-5rem)] flex flex-col overflow-hidden bg-gradient-to-b from-[#eef5ff] via-[#ecf8f7] to-[#fbf6ec]">
+      <section className="relative flex-1 min-h-[calc(100vh-5rem)] flex flex-col overflow-hidden bg-gradient-to-b from-[#eef5ff] via-[#ecf8f7] to-[#fbf6ec] dark:from-slate-900 dark:via-[#131f33] dark:to-page">
         <div className="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 lg:pt-10 lg:pb-12 flex flex-col gap-6">
-          <div className="pb-5 border-b border-slate-900/10 flex flex-col lg:flex-row lg:items-end justify-between gap-3 animate-fade-up">
+          <div className="pb-5 border-b border-slate-900/10 dark:border-line flex flex-col lg:flex-row lg:items-end justify-between gap-3 animate-fade-up">
             <div className="space-y-1.5">
               {badge && (
-                <span className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase text-indigo-500">
+                <span className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase text-brand">
                   {badge}
                 </span>
               )}
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight leading-tight">
                 {title}{' '}
                 {titleAccent && (
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 dark:from-indigo-300 dark:via-blue-300 dark:to-teal-300">
                     {titleAccent}
                   </span>
                 )}
               </h1>
             </div>
             {subtitle && (
-              <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
+              <p className="text-xs sm:text-sm text-muted max-w-xl">
                 {subtitle}
               </p>
             )}
@@ -62,7 +63,6 @@ const NAV_ITEMS = [
 ];
 
 function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -71,114 +71,59 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-
-    if (mobileMenuOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [mobileMenuOpen]);
-
-  const getDesktopNavClass = ({ isActive }) =>
-    `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
+  const getNavClass = ({ isActive }) =>
+    `flex min-h-9 items-center gap-1.5 rounded-full px-1.5 text-xs font-medium transition-colors whitespace-nowrap xl:min-h-8 xl:px-2 ${
       isActive
-        ? 'bg-white text-indigo-700 font-semibold shadow-sm ring-1 ring-slate-200/80'
-        : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-    }`;
-
-  const getMobileNavClass = ({ isActive }) =>
-    `flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-      isActive
-        ? 'bg-blue-50 text-blue-700 font-semibold shadow-sm ring-1 ring-blue-200/60'
-        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+        ? 'bg-panel text-brand font-semibold shadow-sm ring-1 ring-line/80'
+        : 'text-muted hover:text-ink hover:bg-panel/60'
     }`;
 
   return (
     <Router>
-      <div className="min-h-screen flex flex-col font-sans text-gray-800 pt-20 relative bg-gradient-to-br from-slate-50 via-white to-indigo-50/40">
+      <div className="min-h-screen flex flex-col font-sans text-ink relative bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 dark:from-page dark:via-page dark:to-[#202743]">
 
         {/* Ambient backdrop — mounted once at the root level */}
         <AmbientBackground />
 
         {/* NAV BAR */}
         <nav
-          className={`fixed top-0 w-full h-20 z-[2000] flex items-center border-b transition-all duration-300 ${
+          aria-label="Navigasi utama"
+          className={`sticky top-0 w-full z-[2000] border-b transition-colors duration-300 ${
             scrolled
-              ? 'bg-white/95 backdrop-blur-xl border-slate-200 shadow-sm'
-              : 'bg-white/65 backdrop-blur-md border-slate-200/40'
+              ? 'bg-panel/95 backdrop-blur-xl border-line shadow-sm'
+              : 'bg-panel/65 backdrop-blur-md border-line/40'
           }`}
         >
-          <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
-            <div className="flex items-center gap-3 min-w-0">
-              <img src={JataNegara} alt="Jata Negara" className="h-10 sm:h-11 w-auto object-contain shrink-0"/>
-              <div className="flex flex-col justify-center min-w-0">
-                <h1 className="text-lg sm:text-xl font-extrabold leading-tight tracking-tight truncate text-[#1e3a8a]">
+          <div className="mx-auto flex h-20 w-full max-w-[1600px] items-center gap-2 px-2 sm:px-4 xl:px-6">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:gap-3">
+              <img src={JataNegara} alt="Jata Negara" className="h-7 w-auto shrink-0 object-contain sm:h-9 xl:h-11" />
+              <div className="flex max-w-[5.5rem] flex-col justify-center sm:max-w-36 xl:max-w-none">
+                <h1 className="text-sm sm:text-base xl:text-xl font-extrabold leading-tight tracking-tight text-[#1e3a8a] dark:text-brand">
                   RentVision
                 </h1>
-                <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 tracking-wide mt-0.5 truncate">
+                <span className="text-[10px] xl:text-[11px] font-medium leading-tight text-muted mt-0.5">
                   Portal Pengawasan Harga Rumah Sewa
                 </span>
               </div>
             </div>
 
-            {/* Desktop Navigation Pill Container */}
-            <div className="ml-auto hidden xl:flex items-center gap-0.5 bg-slate-100/80 border border-slate-200/70 p-1 rounded-full">
-              {NAV_ITEMS.map((item) => {
-                const NavIcon = item.icon;
-                return (
-                  <NavLink key={item.to} to={item.to} end={item.end} className={getDesktopNavClass}>
-                    <NavIcon size={15} />
-                    <span>{item.label}</span>
-                  </NavLink>
-                );
-              })}
+            <div className="custom-scrollbar min-w-0 flex-1 overflow-x-auto px-1 py-1">
+              <div className="ml-auto flex w-max items-center gap-0.5 rounded-full border border-line/70 bg-subtle/80 p-1">
+                {NAV_ITEMS.map(({ to, label, icon, end }) => {
+                  const NavIcon = icon;
+                  return (
+                    <NavLink key={to} to={to} end={end} className={getNavClass}>
+                      <NavIcon size={14} aria-hidden="true" className="hidden min-[1400px]:block" />
+                      <span>{label}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Mobile / Tablet Menu Toggle Button */}
-            <div className="ml-auto flex xl:hidden">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(prev => !prev)}
-                aria-label="Togol menu navigasi"
-                aria-expanded={mobileMenuOpen}
-                className="p-2.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
-              >
-                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
+            <ThemeSelect />
           </div>
         </nav>
-
-        {/* Mobile / Tablet Slide-Down Drawer */}
-        {mobileMenuOpen && (
-          <div className="fixed inset-x-0 top-20 z-[1999] xl:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200 shadow-xl animate-in slide-in-from-top-2 duration-200">
-            <div className="px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-w-3xl mx-auto">
-              {NAV_ITEMS.map((item) => {
-                const NavIcon = item.icon;
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={getMobileNavClass}
-                  >
-                    <NavIcon size={18} />
-                    <span>{item.label}</span>
-                  </NavLink>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
         {/* PAGE CONTENT — lifted above the ambient backdrop */}
         <div className="relative z-10 flex-1 flex flex-col">

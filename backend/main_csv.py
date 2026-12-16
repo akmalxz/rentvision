@@ -191,25 +191,27 @@ def clean_listing_text(text_list: List[str]) -> List[str]:
     return cleaned
 
 
+GEO_ALIASES = {
+    "w.p. kuala lumpur": "Kuala Lumpur",
+    "wilayah persekutuan kuala lumpur": "Kuala Lumpur",
+    "kuala lumpur": "Kuala Lumpur",
+    "w.p. putrajaya": "Putrajaya",
+    "putrajaya": "Putrajaya",
+    "w.p. labuan": "Labuan",
+    "labuan": "Labuan",
+    "penang": "Pulau Pinang",
+    "pulau pinang": "Pulau Pinang",
+    "malacca": "Melaka",
+    "melaka": "Melaka"
+}
+
+
 def clean_geo(name: Any) -> str:
     if pd.isna(name) or name is None:
         return ""
     name_str = str(name).strip()
 
-    geo_norm = {
-        "w.p. kuala lumpur": "Kuala Lumpur",
-        "wilayah persekutuan kuala lumpur": "Kuala Lumpur",
-        "kuala lumpur": "Kuala Lumpur",
-        "w.p. putrajaya": "Putrajaya",
-        "putrajaya": "Putrajaya",
-        "w.p. labuan": "Labuan",
-        "labuan": "Labuan",
-        "penang": "Pulau Pinang",
-        "pulau pinang": "Pulau Pinang",
-        "malacca": "Melaka",
-        "melaka": "Melaka"
-    }
-    return geo_norm.get(name_str.lower(), name_str.title())
+    return GEO_ALIASES.get(name_str.lower(), name_str.title())
 
 
 def build_geo_variants() -> Dict[str, Dict[str, set]]:
@@ -1070,6 +1072,57 @@ def get_portal_metadata():
         return {"date_range": "Date Not Available"}
 
 
+def get_district_rent_changes():
+    query = f"""
+        WITH reference AS (
+            SELECT DATE_TRUNC('month', MAX(extract_date)) AS month
+            FROM {RENTAL_TABLE}
+            WHERE extract_date < DATE_TRUNC('month', CURRENT_DATE)
+              AND rent_price > 0
+        ), recent AS (
+            SELECT LOWER(BTRIM(state)) AS state_key,
+                   LOWER(BTRIM(district)) AS district_key,
+                   DATE_TRUNC('month', extract_date) AS month,
+                   rent_price
+            FROM {RENTAL_TABLE}
+            CROSS JOIN reference
+            WHERE extract_date >= reference.month - INTERVAL '1 month'
+              AND extract_date < reference.month + INTERVAL '1 month'
+              AND rent_price > 0
+              AND NULLIF(BTRIM(state), '') IS NOT NULL
+              AND NULLIF(BTRIM(district), '') IS NOT NULL
+        ), normalized AS (
+            SELECT COALESCE(CAST(:geo_aliases AS jsonb) ->> state_key, state_key) AS state,
+                   COALESCE(CAST(:geo_aliases AS jsonb) ->> district_key, district_key) AS district,
+                   month,
+                   rent_price
+            FROM recent
+        ), monthly AS (
+            SELECT state, district, month,
+                   COUNT(*) AS listing_count,
+                   percentile_cont(0.5) WITHIN GROUP (ORDER BY rent_price) AS median_price
+            FROM normalized
+            GROUP BY state, district, month
+            HAVING COUNT(*) >= 20
+        )
+        SELECT recent_month.state, recent_month.district, recent_month.listing_count,
+               ROUND(recent_month.median_price::numeric, 0) AS median_price,
+               ROUND((
+                   (recent_month.median_price::numeric - previous_month.median_price::numeric)
+                   / previous_month.median_price::numeric * 100
+               ), 1) AS mom_pct,
+               TO_CHAR(reference.month, 'YYYY-MM') AS month,
+               TO_CHAR(reference.month - INTERVAL '1 month', 'YYYY-MM') AS previous_month
+        FROM reference
+        JOIN monthly recent_month ON recent_month.month = reference.month
+        JOIN monthly previous_month ON previous_month.month = reference.month - INTERVAL '1 month'
+             AND previous_month.state = recent_month.state
+             AND previous_month.district = recent_month.district
+        ORDER BY mom_pct DESC, recent_month.state, recent_month.district
+    """
+    return pd.read_sql_query(text(query), engine, params={"geo_aliases": json.dumps(GEO_ALIASES)})
+
+
 @app.get("/heatmap-stats")
 def get_heatmap_stats():
     try:
@@ -1118,49 +1171,45 @@ def get_heatmap_stats():
         districts_df['name'] = districts_df['name'].apply(clean_geo)
         districts_df['parent_state'] = districts_df['parent_state'].apply(clean_geo)
 
+        comparison_period = None
+        rent_changes = {}
         hotspots_list = []
         try:
-            hotspots_query = f"""
-                WITH monthly AS (
-                    SELECT state, district, DATE_TRUNC('month', extract_date) AS m,
-                           COUNT(*) AS cnt,
-                           percentile_cont(0.5) WITHIN GROUP (ORDER BY rent_price) AS med
-                    FROM {RENTAL_TABLE}
-                    WHERE extract_date IS NOT NULL AND rent_price > 0
-                    GROUP BY state, district, m
-                ),
-                months AS (SELECT DISTINCT m FROM monthly ORDER BY m DESC LIMIT 2)
-                SELECT m1.state, m1.district,
-                       m1.cnt AS listing_count,
-                       ROUND(m1.med::numeric, 0) AS median_price,
-                       ROUND(((m1.med - m0.med) / NULLIF(m0.med, 0) * 100)::numeric, 1) AS mom_pct
-                FROM monthly m1
-                JOIN monthly m0 ON m1.state = m0.state AND m1.district = m0.district
-                WHERE m1.m = (SELECT MAX(m) FROM months)
-                  AND m0.m = (SELECT MIN(m) FROM months)
-                  AND m1.cnt >= 20 AND m0.cnt >= 20 AND m1.med > m0.med
-                ORDER BY mom_pct DESC NULLS LAST
-                LIMIT 5
-            """
-            hotspots_df = pd.read_sql_query(hotspots_query, engine)
-            if not hotspots_df.empty:
-                hotspots_df['state'] = hotspots_df['state'].apply(clean_geo)
-                hotspots_df['district'] = hotspots_df['district'].apply(clean_geo)
-                hotspots_df['median_price'] = hotspots_df['median_price'].astype(int)
-                hotspots_df['listing_count'] = hotspots_df['listing_count'].astype(int)
-                hotspots_df['mom_pct'] = hotspots_df['mom_pct'].astype(float)
-                hotspots_list = hotspots_df.to_dict('records')
+            changes = get_district_rent_changes()
+            if not changes.empty:
+                comparison_period = {
+                    "month": changes.iloc[0]["month"],
+                    "previous_month": changes.iloc[0]["previous_month"],
+                }
+                for change in changes.itertuples(index=False):
+                    state = clean_geo(change.state)
+                    district = clean_geo(change.district)
+                    mom_pct = float(change.mom_pct)
+                    rent_changes[(state, district)] = mom_pct
+                    if mom_pct > 0 and len(hotspots_list) < 5:
+                        hotspots_list.append({
+                            "state": state,
+                            "district": district,
+                            "listing_count": int(change.listing_count),
+                            "median_price": int(change.median_price),
+                            "mom_pct": mom_pct,
+                        })
         except Exception:
-            logger.warning("Hotspot spike calculation skipped.")
+            logger.warning("District month-over-month comparison skipped.", exc_info=True)
+
+        districts = districts_df.drop_duplicates(subset=['state', 'name'], keep='first').to_dict('records')
+        for district in districts:
+            district["mom_pct"] = rent_changes.get((district["state"], district["name"]))
 
         return {
             "states": states_df.drop_duplicates(subset=['name'], keep='first').to_dict('records'),
-            "districts": districts_df.drop_duplicates(subset=['state', 'name'], keep='first').to_dict('records'),
+            "districts": districts,
             "hotspots": hotspots_list,
+            "comparison_period": comparison_period,
         }
     except Exception:
         logger.exception("Heatmap aggregation error")
-        return {"error": "Datasets not loaded", "states": [], "districts": [], "hotspots": []}
+        return {"error": "Datasets not loaded", "states": [], "districts": [], "hotspots": [], "comparison_period": None}
 
 
 @app.post("/predict-scenarios")

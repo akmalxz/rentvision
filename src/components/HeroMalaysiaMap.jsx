@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
+import './home-theme.css';
 
 const DISTRICTS_GEOJSON_URL = '/data/administrative_2_district.geojson';
 
@@ -12,18 +13,29 @@ const STATE_NORMALIZE = {
   'W.P. Putrajaya': 'Putrajaya',
 };
 
-// Single-hue pastel scales: Blue for Harga Sewa, Indigo for Nisbah DOSM + light neutral for unavailable
-const PRICE_PALETTE = ['#dbeafe', '#bfdbfe', '#93c5fd', '#60a5fa', '#3b82f6'];
-const RATIO_PALETTE = ['#c7d2fe', '#a5b4fc', '#818cf8', '#6366f1'];
-const UNAVAILABLE_FILL = '#f1f5f9';
+const PRICE_PALETTE = [
+  'var(--rv-map-price-1)',
+  'var(--rv-map-price-2)',
+  'var(--rv-map-price-3)',
+  'var(--rv-map-price-4)',
+  'var(--rv-map-price-5)',
+];
+const RATIO_PALETTE = [
+  { max: 25, label: '<25%', fill: 'var(--rv-map-ratio-1)' },
+  { max: 30, label: '25–30%', fill: 'var(--rv-map-ratio-2)' },
+  { max: 40, label: '>30–40%', fill: 'var(--rv-map-ratio-3)' },
+  { label: '>40%', fill: 'var(--rv-map-ratio-4)' },
+];
+const HOTSPOT_RING_RADII = [10, 16, 22];
+const UNAVAILABLE_FILL = 'var(--rv-map-no-data)';
 
 // Major Malaysian rental hub beacons projected directly onto the choropleth
 const RENTAL_HUB_BEACONS = [
-  { id: 'kl', label: 'KL / Petaling', state: 'Kuala Lumpur', district: 'Kuala Lumpur', lon: 101.68, lat: 3.14, delay: '0s', dx: -26, dy: -52, align: 'right' },
-  { id: 'pg', label: 'Pulau Pinang', state: 'Pulau Pinang', district: 'Timur Laut', lon: 100.33, lat: 5.41, delay: '0.55s', dx: 34, dy: -46, align: 'left' },
-  { id: 'jb', label: 'Johor Bahru', state: 'Johor', district: 'Johor Bahru', lon: 103.75, lat: 1.49, delay: '1.1s', dx: 38, dy: -48, align: 'left' },
-  { id: 'kch', label: 'Kuching', state: 'Sarawak', district: 'Kuching', lon: 110.34, lat: 1.55, delay: '1.65s', dx: -32, dy: -54, align: 'right' },
-  { id: 'kk', label: 'Kota Kinabalu', state: 'Sabah', district: 'Kota Kinabalu', lon: 116.07, lat: 5.98, delay: '2.1s', dx: -38, dy: -36, align: 'right' },
+  { id: 'kl', label: 'KL / Petaling', state: 'Kuala Lumpur', district: 'Kuala Lumpur', lon: 101.68, lat: 3.14, dx: -26, dy: -52, align: 'right' },
+  { id: 'pg', label: 'Pulau Pinang', state: 'Pulau Pinang', district: 'Timur Laut', lon: 100.33, lat: 5.41, dx: 34, dy: -46, align: 'left' },
+  { id: 'jb', label: 'Johor Bahru', state: 'Johor', district: 'Johor Bahru', lon: 103.75, lat: 1.49, dx: 38, dy: -48, align: 'left' },
+  { id: 'kch', label: 'Kuching', state: 'Sarawak', district: 'Kuching', lon: 110.34, lat: 1.55, dx: -32, dy: -54, align: 'right' },
+  { id: 'kk', label: 'Kota Kinabalu', state: 'Sabah', district: 'Kota Kinabalu', lon: 116.07, lat: 5.98, dx: -38, dy: -36, align: 'right' },
 ];
 
 // Project Malaysia lon/lat onto SVG coordinates, narrowing the South China Sea gap slightly
@@ -78,11 +90,12 @@ const geometryCenter = (geometry) => {
   return [(minX + maxX) / 2, (minY + maxY) / 2];
 };
 
-const normalizeDistrict = (name) =>
+const cleanDistrictName = (name) =>
   String(name || '')
-    .replace(/^Daerah\s+/i, '')
     .trim()
-    .toLowerCase();
+    .replace(/^(?:Daerah|W\.\s*P\.|Wilayah Persekutuan)\s+/i, '');
+
+const normalizeDistrict = (name) => cleanDistrictName(name).toLowerCase();
 
 const normalizeState = (name) => {
   const s = String(name || '').trim();
@@ -115,7 +128,7 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
             state,
             district,
             cleanState: STATE_NORMALIZE[state] || state,
-            cleanDistrict: district.replace(/^Daerah\s+/i, '').trim(),
+            cleanDistrict: cleanDistrictName(district),
             path: geometryToPath(f.geometry),
             center: geometryCenter(f.geometry),
           };
@@ -146,11 +159,16 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
     return { districtLookup: map, priceMin: min, priceMax: Math.max(max, min + 1) };
   }, [districtsData]);
 
-  // Dynamic pulsing hotspot beacons from month-on-month spikes (with fallback to 5 urban hubs)
+  // A positive monthly change marks a confirmed hotspot. The fallback hubs are geographic context.
   const activeHubs = useMemo(() => {
     if (Array.isArray(hotspotsData) && hotspotsData.length > 0 && features.length > 0) {
       const dynamic = hotspotsData
         .map((hs, idx) => {
+          const momPct = Number(hs.mom_pct);
+          const monthlyPrice = Number(hs.median_price);
+          if (!Number.isFinite(momPct) || momPct <= 0 || !Number.isFinite(monthlyPrice) || monthlyPrice <= 0) {
+            return null;
+          }
           const stKey = normalizeState(hs.state);
           const dtKey = normalizeDistrict(hs.district);
           const feat = features.find(
@@ -159,7 +177,7 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
           if (!feat?.center) return null;
           const [cx, cy] = feat.center;
           const stat = districtLookup.get(`${stKey}|${dtKey}`) || {
-            price: Number(hs.median_price || 0),
+            price: monthlyPrice,
             ratio: 0,
             count: Number(hs.listing_count || 0),
           };
@@ -174,8 +192,9 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
             dx,
             dy,
             align,
-            delay: `${(idx * 0.5).toFixed(2)}s`,
-            momPct: Number(hs.mom_pct || 0),
+            pulseOffset: idx * 0.25,
+            momPct,
+            monthlyPrice,
             stat,
           };
         })
@@ -216,6 +235,8 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
 
   const activeFeature = hovered || syncedFeature;
 
+  const hoveredHotspot = activeFeature ? activeHubs.find((hub) => hub.id === `hs-${activeFeature.id}`) : null;
+
   const spotlightHub =
     !activeFeature && activeHubs.length > 0
       ? activeHubs[activeHubIdx % activeHubs.length]
@@ -237,10 +258,10 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
 
     if (mode === 'affordability') {
       if (!stat || stat.ratio <= 0) return UNAVAILABLE_FILL;
-      if (stat.ratio < 25) return RATIO_PALETTE[0];
-      if (stat.ratio <= 30) return RATIO_PALETTE[1];
-      if (stat.ratio <= 40) return RATIO_PALETTE[2];
-      return RATIO_PALETTE[3];
+      if (stat.ratio < RATIO_PALETTE[0].max) return RATIO_PALETTE[0].fill;
+      if (stat.ratio <= RATIO_PALETTE[1].max) return RATIO_PALETTE[1].fill;
+      if (stat.ratio <= RATIO_PALETTE[2].max) return RATIO_PALETTE[2].fill;
+      return RATIO_PALETTE[3].fill;
     }
 
     if (stat && stat.price > 0) {
@@ -267,8 +288,8 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
     if (!activeStat || activeStat.price <= 0) return null;
     if (activeStat.ratio > 0) {
       return activeStat.ratio <= 30
-        ? { label: 'Mampu Milik', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
-        : { label: 'Membebankan', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
+        ? { label: 'Mampu Milik', cls: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' }
+        : { label: 'Membebankan', cls: 'bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' };
     }
     return null;
   };
@@ -276,12 +297,12 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
   const hoveredBadge = getHoveredBadge();
 
   return (
-    <div className="relative w-full flex flex-col items-center gap-3">
+    <div className="rv-home-map relative w-full flex flex-col items-center gap-3">
       {/* Tooltip card for hovered/focused/synced district */}
       {activeFeature && (
-        <div className="absolute top-12 right-2 sm:right-4 z-20 pointer-events-none bg-white/95 backdrop-blur-xl px-3.5 py-2.5 rounded-xl shadow-xl border border-indigo-100 animate-in fade-in duration-150 min-w-[215px]">
+        <div className="absolute top-12 right-2 sm:right-4 z-20 pointer-events-none bg-white/95 dark:bg-panel/95 backdrop-blur-xl px-3.5 py-2.5 rounded-xl shadow-xl border border-indigo-100 dark:border-line animate-in fade-in duration-150 min-w-[215px]">
           <div className="flex items-center justify-between gap-2 mb-0.5">
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-brand">
               <MapPin size={11} />
               {activeFeature.cleanState}
             </span>
@@ -291,19 +312,24 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
               </span>
             )}
           </div>
-          <p className="text-sm font-bold text-slate-900 leading-snug">{activeFeature.cleanDistrict}</p>
-          <div className="flex items-center justify-between gap-3 text-xs text-slate-600 mt-1">
+          <p className="text-sm font-bold text-ink leading-snug">{activeFeature.cleanDistrict}</p>
+          <div className="flex items-center justify-between gap-3 text-xs text-copy mt-1">
             <span>
               {activeStat?.price > 0
                 ? `Sewa: RM ${activeStat.price.toLocaleString()}`
                 : 'Tiada data sewa direkodkan'}
             </span>
             {activeStat?.ratio > 0 && (
-              <span className="font-bold text-indigo-700">
+              <span className="font-bold text-indigo-700 dark:text-brand">
                 Nisbah: {activeStat.ratio.toFixed(1)}%
               </span>
             )}
           </div>
+          {hoveredHotspot && (
+            <p className="mt-1 text-xs font-semibold text-rose-700 dark:text-rose-300 tabular-nums">
+              Median bulanan RM {hoveredHotspot.monthlyPrice.toLocaleString()} · naik {hoveredHotspot.momPct.toFixed(1)}%
+            </p>
+          )}
         </div>
       )}
 
@@ -321,35 +347,35 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
             <div
               key={spotlightHub.id}
               style={{ left: `${leftPct.toFixed(2)}%`, top: `${topPct.toFixed(2)}%` }}
-              className={`hidden sm:block absolute z-20 pointer-events-none ${transformClass} bg-white/90 backdrop-blur-md px-2.5 py-1.5 rounded-xl shadow-lg border border-indigo-200/80 animate-in fade-in duration-300 min-w-[168px]`}
+              className={`hidden sm:block absolute z-20 pointer-events-none ${transformClass} bg-white/90 dark:bg-panel/90 backdrop-blur-md px-2.5 py-1.5 rounded-xl shadow-lg border border-indigo-200/80 dark:border-line animate-in fade-in duration-300 min-w-[168px]`}
             >
               <div className="flex items-center justify-between gap-2 mb-0.5">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-indigo-600" />
-                  </span>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-600">
+                  <span className={`h-1.5 w-1.5 rounded-full ${spotlightHub.momPct > 0 ? 'bg-rose-600 dark:bg-rose-300' : 'bg-indigo-600'}`} />
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-indigo-600 dark:text-brand">
                     {spotlightHub.label}
                   </span>
                 </span>
                 {spotlightHub.momPct > 0 && (
-                  <span className="text-[9px] font-extrabold text-rose-600 tabular-nums">
-                    ▲ +{spotlightHub.momPct.toFixed(1)}%
+                  <span className="text-[9px] font-extrabold text-rose-700 dark:text-rose-300 tabular-nums">
+                    <span aria-hidden="true">▲ </span>+{spotlightHub.momPct.toFixed(1)}%
+                    <span className="sr-only"> berbanding bulan sebelumnya</span>
                   </span>
                 )}
               </div>
-              <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-600 tabular-nums">
-                <span className="font-extrabold text-slate-900">
-                  RM {spotlightHub.stat.price.toLocaleString()}
+              <div className="flex items-baseline justify-between gap-2 text-[11px] text-copy tabular-nums">
+                <span className="font-extrabold text-ink">
+                  RM {(spotlightHub.monthlyPrice ?? spotlightHub.stat.price).toLocaleString()}
                 </span>
-                {spotlightHub.stat.ratio > 0 && (
-                  <span className="font-bold text-indigo-700">
+                {spotlightHub.momPct > 0 ? (
+                  <span>Median bulanan</span>
+                ) : spotlightHub.stat.ratio > 0 && (
+                  <span className="font-bold text-indigo-700 dark:text-brand">
                     {spotlightHub.stat.ratio.toFixed(1)}%
                   </span>
                 )}
               </div>
-              <div className="mt-1.5 h-[2px] w-full rounded-full bg-indigo-100 overflow-hidden">
+              <div className="mt-1.5 h-[2px] w-full rounded-full bg-indigo-100 dark:bg-brand-soft overflow-hidden">
                 <div className="h-full w-full bg-indigo-500 animate-callout-progress" />
               </div>
             </div>
@@ -358,7 +384,7 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
 
         <svg
           viewBox="10 8 866 346"
-          className="w-full h-auto overflow-visible drop-shadow-[0_16px_22px_rgba(49,46,129,0.16)]"
+          className="w-full h-auto overflow-visible drop-shadow-[0_16px_22px_rgba(49,46,129,0.16)] dark:drop-shadow-none"
           role="group"
           aria-label="Peta interaktif daerah Malaysia mengikut bajet, harga sewa dan kemampuan"
         >
@@ -368,8 +394,8 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
               <path
                 key={`extrude-${feat.id}`}
                 d={feat.path}
-                fill="#1e293b"
-                stroke="#1e293b"
+                fill="var(--rv-map-depth)"
+                stroke="var(--rv-map-depth)"
                 strokeWidth="0.8"
               />
             ))}
@@ -387,11 +413,11 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
                   tabIndex={0}
                   role="button"
                   aria-label={`${feat.cleanDistrict}, ${feat.cleanState}`}
-                  fill={isHovered ? '#2dd4bf' : getFillColor(feat)}
-                  stroke={isHovered ? '#ffffff' : hasData ? '#64748b' : '#94a3b8'}
+                  fill={isHovered ? 'var(--rv-map-active)' : getFillColor(feat)}
+                  stroke={isHovered ? 'var(--rv-map-highlight)' : hasData ? 'var(--rv-map-border)' : 'var(--rv-map-no-data-border)'}
                   strokeWidth={isHovered ? 1.5 : 0.7}
                   strokeDasharray={isHovered || hasData ? undefined : '2 2'}
-                  className="transition-colors duration-150 cursor-pointer focus:outline-none"
+                  className="rv-home-map-district transition-colors duration-150 cursor-pointer focus:outline-none"
                   onMouseEnter={() => setHovered(feat)}
                   onMouseLeave={() => setHovered(null)}
                   onFocus={() => setHovered(feat)}
@@ -408,13 +434,17 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
             })}
           </g>
 
-          {/* Pulsing Hotspot Beacons (data-driven from MoM spikes, with hub fallback) */}
+          {/* Confirmed hotspots pulse. Fallback rental hubs stay static. */}
           {features.length > 0 && activeHubs.length > 0 && (
-            <g className="pointer-events-none">
+            <g className="pointer-events-none" aria-hidden="true">
               {activeHubs.map((hub) => {
                 const isSpotlight = spotlightHub?.id === hub.id;
                 return (
-                  <g key={hub.id} transform={`translate(${hub.bx.toFixed(1)}, ${hub.by.toFixed(1)})`}>
+                  <g
+                    key={hub.id}
+                    className={hub.momPct > 0 ? 'rv-map-hotspot' : 'rv-map-fallback-hub'}
+                    transform={`translate(${hub.bx.toFixed(1)}, ${hub.by.toFixed(1)})`}
+                  >
                     {isSpotlight && (
                       <>
                         <line
@@ -422,39 +452,28 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
                           y1="0"
                           x2={hub.dx}
                           y2={hub.dy}
-                          stroke="#6366f1"
+                          stroke="var(--rv-map-beacon)"
                           strokeOpacity="0.75"
                           strokeWidth="1.2"
                           strokeDasharray="3 3"
                         />
-                        <circle cx={hub.dx} cy={hub.dy} r="2.1" fill="#4f46e5" />
-                        <circle
-                          cx="0"
-                          cy="0"
-                          r="7"
-                          fill="none"
-                          stroke="#818cf8"
-                          strokeWidth="1.8"
-                          className="animate-beacon-ring"
-                        />
+                        <circle cx={hub.dx} cy={hub.dy} r="2.1" fill="var(--rv-map-beacon)" />
                       </>
                     )}
-                    <circle
-                      cx="0"
-                      cy="0"
-                      r="4.5"
-                      fill="none"
-                      stroke="#ffffff"
-                      strokeWidth="1.6"
-                      className="animate-beacon-ring"
-                      style={{ animationDelay: hub.delay }}
-                    />
+                    {hub.momPct > 0 && HOTSPOT_RING_RADII.map((radius, index) => (
+                      <circle
+                        key={radius}
+                        r={radius}
+                        className="rv-map-hotspot-ring"
+                        style={{ animationDelay: `-${(hub.pulseOffset + index * 1.05).toFixed(2)}s` }}
+                      />
+                    ))}
                     <circle
                       cx="0"
                       cy="0"
                       r={isSpotlight ? '3.1' : '2.6'}
-                      fill="#ffffff"
-                      stroke={isSpotlight ? '#4338ca' : '#4f46e5'}
+                      fill="var(--rv-map-highlight)"
+                      stroke={hub.momPct > 0 ? 'var(--rv-map-hotspot)' : 'var(--rv-map-beacon)'}
                       strokeWidth={isSpotlight ? '1.6' : '1.2'}
                     />
                   </g>
@@ -465,10 +484,33 @@ function HeroMalaysiaMap({ districtsData = [], hotspotsData = [], defaultMode = 
         </svg>
       </div>
 
-      {/* Subtle interaction prompt */}
-      <p className="text-[11px] font-medium text-slate-500 text-center">
-        Arahkan kursor pada daerah untuk lihat statistik atau klik untuk membuka analisis di Teroka Pasaran.
-      </p>
+      <ul
+        className={mode === 'affordability' ? 'sr-only' : 'flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-copy'}
+        aria-label="Petunjuk peta"
+      >
+        {mode === 'affordability' ? (
+          <>
+            <li>Nisbah sewa kepada pendapatan</li>
+            {RATIO_PALETTE.map(({ label, fill }) => (
+              <li key={label} className="inline-flex items-center gap-1">
+                <span aria-hidden="true" className="size-2.5 rounded-sm" style={{ backgroundColor: fill }} />
+                {label}
+              </li>
+            ))}
+          </>
+        ) : (
+          <li className="inline-flex items-center gap-1">
+            Sewa rendah
+            <span aria-hidden="true" className="inline-flex overflow-hidden rounded-sm">
+              {PRICE_PALETTE.map((fill) => (
+                <span key={fill} className="size-2.5" style={{ backgroundColor: fill }} />
+              ))}
+            </span>
+            Sewa tinggi
+          </li>
+        )}
+        <li className="sr-only">Tiada data</li>
+      </ul>
     </div>
   );
 }
