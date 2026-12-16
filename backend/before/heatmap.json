@@ -1,0 +1,998 @@
+{
+ "districts": [
+  {
+   "listing_count": 47,
+   "median_income": 7555.17,
+   "median_price": 1200.0,
+   "name": "Batu Pahat",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 52347,
+   "median_income": 8977.25,
+   "median_price": 2300.0,
+   "name": "Johor Bahru",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 83,
+   "median_income": 6158.42,
+   "median_price": 1900.0,
+   "name": "Kluang",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 109,
+   "median_income": 6284.08,
+   "median_price": 1500.0,
+   "name": "Kota Tinggi",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 681,
+   "median_income": 8405.83,
+   "median_price": 2200.0,
+   "name": "Kulai",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 37,
+   "median_income": 7333.92,
+   "median_price": 1200.0,
+   "name": "Muar",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 73,
+   "median_income": 5684.58,
+   "median_price": 2000.0,
+   "name": "Pontian",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 12,
+   "median_income": 6450.83,
+   "median_price": 1200.0,
+   "name": "Segamat",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 56,
+   "median_income": 6373.5,
+   "median_price": 3800.0,
+   "name": "Tangkak",
+   "parent_state": "Johor",
+   "state": "Johor"
+  },
+  {
+   "listing_count": 10,
+   "median_income": 3367.17,
+   "median_price": 1700.0,
+   "name": "Baling",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 4309.5,
+   "median_price": 800.0,
+   "name": "Bandar Baharu",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 95,
+   "median_income": 5208.33,
+   "median_price": 1700.0,
+   "name": "Kota Setar",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 148,
+   "median_income": 4952.67,
+   "median_price": 1100.0,
+   "name": "Kuala Muda",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 18,
+   "median_income": 5312.0,
+   "median_price": 1100.0,
+   "name": "Kubang Pasu",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 217,
+   "median_income": 5236.27,
+   "median_price": 1400.0,
+   "name": "Kulim",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 43,
+   "median_income": 5083.33,
+   "median_price": 1700.0,
+   "name": "Langkawi",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 4591.5,
+   "median_price": 815.0,
+   "name": "Pendang",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 5,
+   "median_income": 5163.08,
+   "median_price": 950.0,
+   "name": "Pokok Sena",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 11,
+   "median_income": 4438.33,
+   "median_price": 1300.0,
+   "name": "Sik",
+   "parent_state": "Kedah",
+   "state": "Kedah"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 3871.17,
+   "median_price": 800.0,
+   "name": "Gua Musang",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 159,
+   "median_income": 4728.5,
+   "median_price": 1400.0,
+   "name": "Kota Bharu",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 2993.67,
+   "median_price": 4000.0,
+   "name": "Kuala Krai",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 4156.33,
+   "median_price": 550.0,
+   "name": "Machang",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 3,
+   "median_income": 3590.83,
+   "median_price": 950.0,
+   "name": "Pasir Mas",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 6,
+   "median_income": 4853.33,
+   "median_price": 625.0,
+   "name": "Pasir Puteh",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 3,
+   "median_income": 3903.67,
+   "median_price": 1200.0,
+   "name": "Tumpat",
+   "parent_state": "Kelantan",
+   "state": "Kelantan"
+  },
+  {
+   "listing_count": 116,
+   "median_income": 5611.0,
+   "median_price": 1000.0,
+   "name": "Alor Gajah",
+   "parent_state": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 0.0,
+   "median_price": 650.0,
+   "name": "Ayer Keroh",
+   "parent_state": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "listing_count": 45,
+   "median_income": 5895.0,
+   "median_price": 1015.0,
+   "name": "Jasin",
+   "parent_state": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "listing_count": 24,
+   "median_income": 0.0,
+   "median_price": 1200.0,
+   "name": "Melaka",
+   "parent_state": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "listing_count": 1776,
+   "median_income": 6557.0,
+   "median_price": 1500.0,
+   "name": "Melaka Tengah",
+   "parent_state": "Melaka",
+   "state": "Melaka"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 3713.33,
+   "median_price": 2400.0,
+   "name": "Jelebu",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 6,
+   "median_income": 4290.83,
+   "median_price": 1325.0,
+   "name": "Jempol",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 202,
+   "median_income": 3995.83,
+   "median_price": 1400.0,
+   "name": "Kuala Pilah",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 0.0,
+   "median_price": 1099.5,
+   "name": "Labu",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 141,
+   "median_income": 5341.5,
+   "median_price": 1100.0,
+   "name": "Port Dickson",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 7,
+   "median_income": 4893.83,
+   "median_price": 1550.0,
+   "name": "Rembau",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 2648,
+   "median_income": 6472.0,
+   "median_price": 1400.0,
+   "name": "Seremban",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 87,
+   "median_income": 4366.67,
+   "median_price": 1600.0,
+   "name": "Tampin",
+   "parent_state": "Negeri Sembilan",
+   "state": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 259,
+   "median_income": 5014.83,
+   "median_price": 2400.0,
+   "name": "Bentong",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 4,
+   "median_income": 4269.25,
+   "median_price": 1900.0,
+   "name": "Bera",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 7,
+   "median_income": 5655.17,
+   "median_price": 1500.0,
+   "name": "Cameron Highlands",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 3343,
+   "median_income": 4231.33,
+   "median_price": 2050.0,
+   "name": "Jerantut",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 184,
+   "median_income": 5519.5,
+   "median_price": 1400.0,
+   "name": "Kuantan",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 12,
+   "median_income": 4610.92,
+   "median_price": 1475.0,
+   "name": "Lipis",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 4343.92,
+   "median_price": 650.0,
+   "name": "Pekan",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 6,
+   "median_income": 4427.42,
+   "median_price": 850.0,
+   "name": "Raub",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 20,
+   "median_income": 4760.08,
+   "median_price": 1125.0,
+   "name": "Rompin",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 35,
+   "median_income": 4595.08,
+   "median_price": 1050.0,
+   "name": "Temerloh",
+   "parent_state": "Pahang",
+   "state": "Pahang"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 4133.83,
+   "median_price": 550.0,
+   "name": "Bagan Datuk",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 12,
+   "median_income": 4338.83,
+   "median_price": 650.0,
+   "name": "Batang Padang",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 118,
+   "median_income": 4347.33,
+   "median_price": 1700.0,
+   "name": "Hilir Perak",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 45,
+   "median_income": 4538.17,
+   "median_price": 650.0,
+   "name": "Kampar",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 7,
+   "median_income": 4554.17,
+   "median_price": 1000.0,
+   "name": "Kerian",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 1867,
+   "median_income": 5136.17,
+   "median_price": 1400.0,
+   "name": "Kinta",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 20,
+   "median_income": 3976.5,
+   "median_price": 1750.0,
+   "name": "Kuala Kangsar",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 47,
+   "median_income": 4029.0,
+   "median_price": 1300.0,
+   "name": "Larut Dan Matang",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 44,
+   "median_income": 5380.25,
+   "median_price": 725.0,
+   "name": "Manjung",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 45,
+   "median_income": 4856.17,
+   "median_price": 3200.0,
+   "name": "Muallim",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 113,
+   "median_income": 4684.67,
+   "median_price": 1400.0,
+   "name": "Perak Tengah",
+   "parent_state": "Perak",
+   "state": "Perak"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 4713.0,
+   "median_price": 715.0,
+   "name": "Perlis",
+   "parent_state": "Perlis",
+   "state": "Perlis"
+  },
+  {
+   "listing_count": 11520,
+   "median_income": 8918.83,
+   "median_price": 2000.0,
+   "name": "Barat Daya",
+   "parent_state": "Pulau Pinang",
+   "state": "Pulau Pinang"
+  },
+  {
+   "listing_count": 2739,
+   "median_income": 6822.33,
+   "median_price": 1550.0,
+   "name": "Seberang Perai Selatan",
+   "parent_state": "Pulau Pinang",
+   "state": "Pulau Pinang"
+  },
+  {
+   "listing_count": 3729,
+   "median_income": 6892.33,
+   "median_price": 1600.0,
+   "name": "Seberang Perai Tengah",
+   "parent_state": "Pulau Pinang",
+   "state": "Pulau Pinang"
+  },
+  {
+   "listing_count": 931,
+   "median_income": 6810.33,
+   "median_price": 1497.0,
+   "name": "Seberang Perai Utara",
+   "parent_state": "Pulau Pinang",
+   "state": "Pulau Pinang"
+  },
+  {
+   "listing_count": 21990,
+   "median_income": 7745.29,
+   "median_price": 2200.0,
+   "name": "Timur Laut",
+   "parent_state": "Pulau Pinang",
+   "state": "Pulau Pinang"
+  },
+  {
+   "listing_count": 10,
+   "median_income": 4037.38,
+   "median_price": 1700.0,
+   "name": "Kalabakan",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 3,
+   "median_income": 4800.5,
+   "median_price": 1500.0,
+   "name": "Keningau",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 2778,
+   "median_income": 5896.25,
+   "median_price": 2400.0,
+   "name": "Kota Kinabalu",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 3,
+   "median_income": 2877.33,
+   "median_price": 900.0,
+   "name": "Kota Marudu",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 21,
+   "median_income": 3249.08,
+   "median_price": 1400.0,
+   "name": "Kudat",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 4538.83,
+   "median_price": 1825.0,
+   "name": "Kunak",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 85,
+   "median_income": 5177.25,
+   "median_price": 1500.0,
+   "name": "Papar",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 351,
+   "median_income": 6090.0,
+   "median_price": 1800.0,
+   "name": "Penampang",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 78,
+   "median_income": 6563.0,
+   "median_price": 2000.0,
+   "name": "Putatan",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 3470.17,
+   "median_price": 1600.0,
+   "name": "Ranau",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 97,
+   "median_income": 5314.17,
+   "median_price": 1400.0,
+   "name": "Sandakan",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 11,
+   "median_income": 4852.17,
+   "median_price": 1400.0,
+   "name": "Tawau",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 21,
+   "median_income": 4160.67,
+   "median_price": 1800.0,
+   "name": "Tenom",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 9,
+   "median_income": 4276.75,
+   "median_price": 1000.0,
+   "name": "Tuaran",
+   "parent_state": "Sabah",
+   "state": "Sabah"
+  },
+  {
+   "listing_count": 59,
+   "median_income": 8316.75,
+   "median_price": 2000.0,
+   "name": "Bintulu",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 3510.87,
+   "median_price": 750.0,
+   "name": "Kanowit",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 1896,
+   "median_income": 6740.67,
+   "median_price": 2000.0,
+   "name": "Kuching",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 11,
+   "median_income": 3891.38,
+   "median_price": 1000.0,
+   "name": "Matu",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 67,
+   "median_income": 6600.0,
+   "median_price": 1700.0,
+   "name": "Miri",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 42,
+   "median_income": 3276.25,
+   "median_price": 2000.0,
+   "name": "Pusa",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 51,
+   "median_income": 6784.5,
+   "median_price": 1300.0,
+   "name": "Samarahan",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 20,
+   "median_income": 4675.17,
+   "median_price": 1550.0,
+   "name": "Sarikei",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 50,
+   "median_income": 4082.0,
+   "median_price": 3400.0,
+   "name": "Serian",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 3,
+   "median_income": 5737.33,
+   "median_price": 1700.0,
+   "name": "Sibu",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 15,
+   "median_income": 3966.67,
+   "median_price": 2000.0,
+   "name": "Sri Aman",
+   "parent_state": "Sarawak",
+   "state": "Sarawak"
+  },
+  {
+   "listing_count": 2918,
+   "median_income": 10777.17,
+   "median_price": 1500.0,
+   "name": "Gombak",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 0.0,
+   "median_price": 950.0,
+   "name": "Kapar",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 4654,
+   "median_income": 8837.25,
+   "median_price": 1600.0,
+   "name": "Klang",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 1319,
+   "median_income": 10582.92,
+   "median_price": 1900.0,
+   "name": "Kuala Langat",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 782,
+   "median_income": 8046.33,
+   "median_price": 1350.0,
+   "name": "Kuala Selangor",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 46829,
+   "median_income": 10688.0,
+   "median_price": 1800.0,
+   "name": "Petaling",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 1,
+   "median_income": 6940.83,
+   "median_price": 800.0,
+   "name": "Sabak Bernam",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 7441,
+   "median_income": 11130.5,
+   "median_price": 1600.0,
+   "name": "Sepang",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 13828,
+   "median_income": 11403.5,
+   "median_price": 1500.0,
+   "name": "Ulu Langat",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 405,
+   "median_income": 8485.25,
+   "median_price": 1750.0,
+   "name": "Ulu Selangor",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 0.0,
+   "median_price": 1600.0,
+   "name": "Kuala Lumpur",
+   "parent_state": "Selangor",
+   "state": "Selangor"
+  },
+  {
+   "listing_count": 4,
+   "median_income": 7156.17,
+   "median_price": 975.0,
+   "name": "Dungun",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 20,
+   "median_income": 6134.0,
+   "median_price": 925.0,
+   "name": "Hulu Terengganu",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 7708.92,
+   "median_price": 1500.0,
+   "name": "Kemaman",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 2,
+   "median_income": 7304.17,
+   "median_price": 1175.0,
+   "name": "Kuala Nerus",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 28,
+   "median_income": 6615.17,
+   "median_price": 975.0,
+   "name": "Kuala Terengganu",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 6245.75,
+   "median_price": 7700.0,
+   "name": "Marang",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 68,
+   "median_income": 6125.0,
+   "median_price": 1599.5,
+   "name": "Setiu",
+   "parent_state": "Terengganu",
+   "state": "Terengganu"
+  },
+  {
+   "listing_count": 78650,
+   "median_income": 10802.0,
+   "median_price": 2600.0,
+   "name": "Kuala Lumpur",
+   "parent_state": "Kuala Lumpur",
+   "state": "Kuala Lumpur"
+  },
+  {
+   "listing_count": 6,
+   "median_income": 0.0,
+   "median_price": 1925.0,
+   "name": "Labuan",
+   "parent_state": "Labuan",
+   "state": "Labuan"
+  },
+  {
+   "listing_count": 199,
+   "median_income": 0.0,
+   "median_price": 2000.0,
+   "name": "Putrajaya",
+   "parent_state": "Putrajaya",
+   "state": "Putrajaya"
+  }
+ ],
+ "states": [
+  {
+   "listing_count": 53445,
+   "median_income": 7711.83,
+   "median_price": 2300.0,
+   "name": "Johor"
+  },
+  {
+   "listing_count": 550,
+   "median_income": 4895.33,
+   "median_price": 1325.0,
+   "name": "Kedah"
+  },
+  {
+   "listing_count": 175,
+   "median_income": 4082.5,
+   "median_price": 1300.0,
+   "name": "Kelantan"
+  },
+  {
+   "listing_count": 1969,
+   "median_income": 6210.0,
+   "median_price": 1400.0,
+   "name": "Melaka"
+  },
+  {
+   "listing_count": 3094,
+   "median_income": 5591.0,
+   "median_price": 1400.0,
+   "name": "Negeri Sembilan"
+  },
+  {
+   "listing_count": 3872,
+   "median_income": 4975.0,
+   "median_price": 2000.0,
+   "name": "Pahang"
+  },
+  {
+   "listing_count": 2319,
+   "median_income": 4686.67,
+   "median_price": 1450.0,
+   "name": "Perak"
+  },
+  {
+   "listing_count": 8,
+   "median_income": 4950.33,
+   "median_price": 715.0,
+   "name": "Perlis"
+  },
+  {
+   "listing_count": 40909,
+   "median_income": 7386.0,
+   "median_price": 2000.0,
+   "name": "Pulau Pinang"
+  },
+  {
+   "listing_count": 3470,
+   "median_income": 4890.0,
+   "median_price": 2200.0,
+   "name": "Sabah"
+  },
+  {
+   "listing_count": 2215,
+   "median_income": 5504.0,
+   "median_price": 1950.0,
+   "name": "Sarawak"
+  },
+  {
+   "listing_count": 78187,
+   "median_income": 10725.83,
+   "median_price": 1700.0,
+   "name": "Selangor"
+  },
+  {
+   "listing_count": 138,
+   "median_income": 6626.5,
+   "median_price": 1300.0,
+   "name": "Terengganu"
+  },
+  {
+   "listing_count": 78650,
+   "median_income": 10802.0,
+   "median_price": 2600.0,
+   "name": "Kuala Lumpur"
+  },
+  {
+   "listing_count": 18,
+   "median_income": 7383.0,
+   "median_price": 2500.0,
+   "name": "Labuan"
+  },
+  {
+   "listing_count": 1419,
+   "median_income": 10769.0,
+   "median_price": 2500.0,
+   "name": "Putrajaya"
+  }
+ ]
+}

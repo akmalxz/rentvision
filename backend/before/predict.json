@@ -1,0 +1,39 @@
+{
+ "scenarios": [
+  {
+   "data": {
+    "amenities": [
+     "transport",
+     "lifestyle"
+    ],
+    "baths": "2",
+    "beds": "3",
+    "district": "Petaling",
+    "furnishing": "Fully Furnished",
+    "houseType": "Sewa rumah kondominium",
+    "sqft": "1000",
+    "strata": "Bandar"
+   },
+   "id": 1,
+   "name": "S1",
+   "prediction": {
+    "price": 1912,
+    "rangeHigh": 2440,
+    "rangeLow": 1451
+   },
+   "prediction_source": "RANDOM_FOREST",
+   "real_comps": [
+    {
+     "desc": "Green Park Residence Seri Kembangan FOR RENTUnit details:- 3 rooms 2 baths- 2 pa...",
+     "price": 1900,
+     "sqft": 1100
+    },
+    {
+     "desc": "None",
+     "price": 1900,
+     "sqft": 787
+    }
+   ]
+  }
+ ]
+}

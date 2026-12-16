@@ -1,0 +1,1 @@
+Notified user on 2026-12-09T08:22+08:00: CrossRef REST API terms (https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/) and OpenAlex terms (https://help.openalex.org/).

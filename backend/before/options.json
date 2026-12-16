@@ -1,0 +1,980 @@
+{
+ "all_types": [
+  "Lain-Lain",
+  "Sewa Rumah Bandar",
+  "Sewa Rumah Berangkai Dua Setengah Tingkat",
+  "Sewa Rumah Berangkai Dua Tingkat",
+  "Sewa Rumah Berangkai Tiga Tingkat",
+  "Sewa Rumah Berkelompok",
+  "Sewa Rumah Berkembar Dua Tingkat",
+  "Sewa Rumah Berkembar Satu Setengah Tingkat",
+  "Sewa Rumah Berkembar Satu Tingkat",
+  "Sewa Rumah Berkembar Tiga Setengah Tingkat",
+  "Sewa Rumah Berkembar Tiga Tingkat",
+  "Sewa Rumah Kondominium",
+  "Sewa Rumah Pangsa",
+  "Sewa Rumah Pangsapuri",
+  "Sewa Rumah Pangsapuri Khidmat",
+  "Sewa Rumah Sesebuah Dua Tingkat",
+  "Sewa Rumah Sesebuah Empat Tingkat",
+  "Sewa Rumah Sesebuah Satu Setengah Tingkat",
+  "Sewa Rumah Sesebuah Satu Tingkat",
+  "Sewa Rumah Sesebuah Tiga Tingkat",
+  "Sewa Rumah Soho/Sofo/Sovo",
+  "Sewa Rumah Teres Dua Setengah Tingkat",
+  "Sewa Rumah Teres Dua Tingkat",
+  "Sewa Rumah Teres Empat Setengah Tingkat",
+  "Sewa Rumah Teres Empat Tingkat",
+  "Sewa Rumah Teres Satu Setengah Tingkat",
+  "Sewa Rumah Teres Satu Tingkat",
+  "Sewa Rumah Teres Tiga Setengah Tingkat",
+  "Sewa Rumah Teres Tiga Tingkat"
+ ],
+ "location_tree": {
+  "Johor": {
+   "Batu Pahat": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Johor Bahru": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Setengah Tingkat",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berangkai Tiga Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Setengah Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Tiga Tingkat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kluang": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kota Tinggi": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kulai": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Muar": [
+    "Lain-Lain",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Pontian": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Segamat": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Tangkak": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Kedah": {
+   "Baling": [
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Bandar Baharu": [
+    "Sewa Rumah Pangsa"
+   ],
+   "Kota Setar": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kuala Muda": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kubang Pasu": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kulim": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Langkawi": [
+    "Lain-Lain",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Pendang": [
+    "Lain-Lain"
+   ],
+   "Pokok Sena": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Sik": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Kelantan": {
+   "Gua Musang": [
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kota Bharu": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kuala Krai": [
+    "Lain-Lain"
+   ],
+   "Machang": [
+    "Lain-Lain"
+   ],
+   "Pasir Mas": [
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Pasir Puteh": [
+    "Lain-Lain"
+   ],
+   "Tumpat": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Kuala Lumpur": {
+   "Kuala Lumpur": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Berkembar Tiga Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Sesebuah Empat Tingkat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ]
+  },
+  "Labuan": {
+   "Labuan": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Melaka": {
+   "Alor Gajah": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Ayer Keroh": [
+    "Sewa Rumah Pangsa"
+   ],
+   "Jasin": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Melaka": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri Khidmat"
+   ],
+   "Melaka Tengah": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ]
+  },
+  "Negeri Sembilan": {
+   "Jelebu": [
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Jempol": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kuala Pilah": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Labu": [
+    "Sewa Rumah Bandar"
+   ],
+   "Port Dickson": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Rembau": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Seremban": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Tampin": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Pahang": {
+   "Bentong": [
+    "Lain-Lain",
+    "Sewa Rumah Berangkai Dua Setengah Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Bera": [
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Cameron Highlands": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Jerantut": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Tiga Tingkat",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Tiga Setengah Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Sesebuah Tiga Tingkat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kuantan": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Lipis": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Pekan": [
+    "Lain-Lain"
+   ],
+   "Raub": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Rompin": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Temerloh": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Perak": {
+   "Bagan Datuk": [
+    "Lain-Lain"
+   ],
+   "Batang Padang": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Hilir Perak": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kampar": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kerian": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Kinta": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Tiga Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Tiga Tingkat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kuala Kangsar": [
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Larut Dan Matang": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Manjung": [
+    "Lain-Lain",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Muallim": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Perak Tengah": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Perlis": {
+   "Perlis": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Pulau Pinang": {
+   "Barat Daya": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Seberang Perai Selatan": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Tiga Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Seberang Perai Tengah": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Seberang Perai Utara": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Timur Laut": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Sesebuah Tiga Tingkat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Setengah Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ]
+  },
+  "Putrajaya": {
+   "Putrajaya": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Sesebuah Tiga Tingkat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ]
+  },
+  "Sabah": {
+   "Kalabakan": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Keningau": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kota Kinabalu": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kota Marudu": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Kudat": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Kunak": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium"
+   ],
+   "Papar": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Penampang": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Putatan": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat"
+   ],
+   "Ranau": [
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Sandakan": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Tawau": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Tenom": [
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Tuaran": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ]
+  },
+  "Sarawak": {
+   "Bintulu": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kanowit": [
+    "Lain-Lain"
+   ],
+   "Kuching": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Matu": [
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Miri": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Pusa": [
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Samarahan": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Sarikei": [
+    "Sewa Rumah Kondominium"
+   ],
+   "Serian": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Sibu": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri Khidmat"
+   ],
+   "Sri Aman": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri"
+   ]
+  },
+  "Selangor": {
+   "Gombak": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kapar": [
+    "Lain-Lain"
+   ],
+   "Klang": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Berkembar Tiga Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kuala Langat": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Kuala Lumpur": [
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Soho/Sofo/Sovo"
+   ],
+   "Kuala Selangor": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Petaling": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Satu Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Sesebuah Satu Setengah Tingkat",
+    "Sewa Rumah Sesebuah Satu Tingkat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Sabak Bernam": [
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Sepang": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Ulu Langat": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berangkai Dua Tingkat",
+    "Sewa Rumah Berkelompok",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Berkembar Tiga Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Soho/Sofo/Sovo",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Empat Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Setengah Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ],
+   "Ulu Selangor": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Berkembar Dua Tingkat",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Sesebuah Dua Tingkat",
+    "Sewa Rumah Teres Dua Setengah Tingkat",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat",
+    "Sewa Rumah Teres Tiga Tingkat"
+   ]
+  },
+  "Terengganu": {
+   "Dungun": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Hulu Terengganu": [
+    "Lain-Lain",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kemaman": [
+    "Lain-Lain",
+    "Sewa Rumah Teres Satu Tingkat"
+   ],
+   "Kuala Nerus": [
+    "Sewa Rumah Pangsapuri"
+   ],
+   "Kuala Terengganu": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Teres Dua Tingkat",
+    "Sewa Rumah Teres Satu Setengah Tingkat"
+   ],
+   "Marang": [
+    "Lain-Lain",
+    "Sewa Rumah Kondominium"
+   ],
+   "Setiu": [
+    "Lain-Lain",
+    "Sewa Rumah Bandar",
+    "Sewa Rumah Kondominium",
+    "Sewa Rumah Pangsa",
+    "Sewa Rumah Pangsapuri",
+    "Sewa Rumah Pangsapuri Khidmat",
+    "Sewa Rumah Teres Dua Tingkat"
+   ]
+  }
+ }
+}
