@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight, ArrowUp, ArrowUpRight, Building2,
   Calculator, Calendar, Mail, MapPin, Phone, RotateCw,
-  ShieldCheck, TrendingUp
+  TrendingUp
 } from 'lucide-react';
 import { apiFetch } from '../utils/api';
 import HeroSkylineBackdrop from '../components/HeroSkylineBackdrop';
@@ -240,19 +240,11 @@ function Home() {
     };
   }, [heatmapDistricts, stats.medianRent]);
 
-  const affordablePct =
-    incomeDistrictCount > 0
-      ? Math.round((affordableDistrictCount / incomeDistrictCount) * 100)
-      : 0;
-
-  const minIncomeRequired = stats.medianRent > 0 ? Math.round(stats.medianRent / 0.3) : 0;
   const isAffordabilityLoading = loading || heatmapLoading;
   const districtCount = stats.totalDistricts || heatmapDistricts.length;
 
   // Animated count-up values
   const animAffordableCount = useCountUp(affordableDistrictCount, 950);
-  const animAffordablePct = useCountUp(affordablePct, 950);
-  const animMinIncome = useCountUp(minIncomeRequired, 900);
   const animMedianRent = useCountUp(stats.medianRent, 900);
   const animTotalListings = useCountUp(stats.totalListings, 1100);
   const animTotalStates = useCountUp(stats.totalStates, 750);
@@ -343,24 +335,13 @@ function Home() {
               className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 pb-3 border-b border-slate-900/10 animate-fade-up"
               style={{ animationDelay: '0ms' }}
             >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 bg-white/75 backdrop-blur-md border border-slate-200/80 px-3 py-0.5 rounded-full shadow-2xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
-                  </span>
-                  <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                    Pengawasan Harga Rumah Sewa • NBDAC
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                  Pantau Sewa &amp;{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-teal-500 to-indigo-600 animate-gradient-x">
-                    Kemampuan Kediaman
-                  </span>{' '}
-                  Malaysia
-                </h1>
-              </div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Pantau Sewa &amp;{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-teal-500 to-indigo-600 animate-gradient-x">
+                  Kemampuan Kediaman
+                </span>{' '}
+                Malaysia
+              </h1>
 
               <p className="text-xs sm:text-sm text-slate-600">
                 Indeks sewa &amp; kemampuan daerah berasaskan data DOSM.
@@ -379,18 +360,15 @@ function Home() {
                   style={{ animationDelay: '100ms' }}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <ShieldCheck size={19} className="text-indigo-500 shrink-0" />
-                      <div>
-                        <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                          Kemampuan Sewa Median Negara
-                        </p>
-                        <p className="text-[11px] text-slate-500">
-                          Paras ≤ 30% pendapatan daerah
-                        </p>
-                      </div>
+                    <div>
+                      <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                        Kemampuan Menyewa Nasional
+                      </h2>
+                      <p className="text-[11px] text-slate-500">
+                        Paras ≤ 30% pendapatan daerah
+                      </p>
                     </div>
-                    <span className="text-[10px] font-medium text-slate-500 pl-7 sm:pl-0 sm:text-right">
+                    <span className="text-[10px] font-medium text-slate-500 sm:text-right">
                       Setakat {dateRange || 'Terkini'} · DOSM HIES
                     </span>
                   </div>
@@ -407,68 +385,6 @@ function Home() {
                       </span>
                     </div>
                   )}
-
-                  {isAffordabilityLoading ? (
-                    <Skeleton className="h-4 w-64" />
-                  ) : (
-                    <p className="text-xs text-slate-600">
-                      <strong className="text-indigo-700 tabular-nums">{animAffordablePct}%</strong> daerah mampu menampung sewa median negara (
-                      <strong className="text-slate-900 tabular-nums">
-                        {statsError ? '—' : `RM ${formatNumber(animMedianRent)}/bln`}
-                      </strong>
-                      ).
-                    </p>
-                  )}
-
-                  <div className="space-y-1">
-                    <div className="h-2 w-full rounded-full bg-slate-900/10 overflow-hidden">
-                      <div
-                        className="relative h-full rounded-full bg-gradient-to-r from-[#818cf8] via-teal-400 to-[#60a5fa] transition-all duration-1000 ease-out overflow-hidden"
-                        style={{ width: `${isAffordabilityLoading ? 0 : affordablePct}%` }}
-                      >
-                        <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-bar-sheen" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Everyday Affordability Translation (30% Rent / 70% Remaining Income) */}
-                  <div className="pt-2.5 border-t border-slate-900/10 space-y-1.5">
-                    {isAffordabilityLoading ? (
-                      <Skeleton className="h-4 w-56" />
-                    ) : (
-                      <p className="text-xs text-slate-700">
-                        Pendapatan minimum disyorkan ≥{' '}
-                        <strong className="text-slate-900 tabular-nums">
-                          {statsError || minIncomeRequired <= 0
-                            ? '—'
-                            : `RM ${formatNumber(animMinIncome)}/bln`}
-                        </strong>{' '}
-                        <span className="text-slate-500">(paras 30%)</span>
-                      </p>
-                    )}
-
-                    <div
-                      className="h-2 w-full rounded-full overflow-hidden flex bg-slate-200/70"
-                      aria-label="Nisbah peruntukan 30 peratus sewa dan 70 peratus baki pendapatan"
-                    >
-                      <div className="h-full w-[30%] bg-[#818cf8]" title="30% Sewa" />
-                      <div
-                        className="h-full w-[70%] bg-teal-200/85 border-l border-white/80"
-                        title="70% Baki Pendapatan"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between text-[10px] font-medium text-slate-500">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#818cf8]" />
-                        30% Sewa
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-teal-300" />
-                        70% Baki Pendapatan
-                      </span>
-                    </div>
-                  </div>
                 </div>
 
                 {/* 2-Column KPI Row */}

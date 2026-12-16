@@ -54,7 +54,6 @@
   .animate-fade-up,
   .animate-gradient-x,
   .animate-marquee,
-  .animate-bar-sheen,
   .nb-sweep,
   .nb-draw,
   .nb-node,
@@ -159,12 +158,6 @@
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Progress bar gentle sheen sweep */
-@keyframes barSheen {
-  0% { transform: translate3d(-100%, 0, 0); }
-  100% { transform: translate3d(250%, 0, 0); }
-}
-
 .animate-sky-plane { animation: skyPlane 34s linear infinite; }
 .animate-sky-birds { animation: skyBirds 42s linear infinite; }
 .animate-sky-cloud-slow { animation: skyCloudDrift 36s ease-in-out infinite; }
@@ -185,7 +178,6 @@
 .animate-fade-up { animation: fadeUpReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .animate-gradient-x { background-size: 200% 200%; animation: gradientShift 7s ease infinite; }
 .animate-marquee { animation: marqueeScroll 38s linear infinite; will-change: transform; }
-.animate-bar-sheen { animation: barSheen 2.8s ease-in-out infinite; }
 .hover-pause:hover { animation-play-state: paused; }
 
 /* NBDAC animated seal */
