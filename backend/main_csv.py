@@ -680,7 +680,7 @@ def search_rentals(state: str, district: str, houseType: str = ""):
     mask = (
         (df['state'] == cleaned_state) &
         (df['district'] == cleaned_district) &
-        (df['rent_price'].between(750, 58000))
+        (df['rent_price'] > 0)
     )
     district_df = df[mask]
     if district_df.empty:
