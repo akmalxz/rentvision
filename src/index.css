@@ -54,6 +54,8 @@
   .animate-fade-up,
   .animate-gradient-x,
   .animate-marquee,
+  .animate-tag-float,
+  .animate-callout-progress,
   .nb-sweep,
   .nb-draw,
   .nb-node,
@@ -158,6 +160,18 @@
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
+/* Subtle floating rental price tags over moving roofs */
+@keyframes tagFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.32; }
+  50% { transform: translate3d(0, -6px, 0); opacity: 0.72; }
+}
+
+/* 4.2s auto-spotlight progress bar */
+@keyframes calloutProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
 .animate-sky-plane { animation: skyPlane 34s linear infinite; }
 .animate-sky-birds { animation: skyBirds 42s linear infinite; }
 .animate-sky-cloud-slow { animation: skyCloudDrift 36s ease-in-out infinite; }
@@ -178,6 +192,8 @@
 .animate-fade-up { animation: fadeUpReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .animate-gradient-x { background-size: 200% 200%; animation: gradientShift 7s ease infinite; }
 .animate-marquee { animation: marqueeScroll 38s linear infinite; will-change: transform; }
+.animate-tag-float { animation: tagFloat 6.5s ease-in-out infinite; }
+.animate-callout-progress { transform-origin: left; animation: calloutProgress 4.2s linear forwards; }
 .hover-pause:hover { animation-play-state: paused; }
 
 /* NBDAC animated seal */

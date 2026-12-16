@@ -138,14 +138,36 @@ function RentVision() {
       return;
     }
 
-    if (result.coordinates) {
-        map.flyTo({
-            center: [result.coordinates[1], result.coordinates[0]],
-            zoom: 13,
-            pitch: 45,
-            bearing: -15,
-            essential: true
-        });
+    const malaysiaPts = (result.points || []).filter(
+      (pt) => pt[1] >= 99 && pt[1] <= 120 && pt[0] >= 0.5 && pt[0] <= 7.5
+    );
+
+    if (malaysiaPts.length > 1) {
+      const bounds = new mapboxgl.LngLatBounds();
+      malaysiaPts.forEach((pt) => bounds.extend([pt[1], pt[0]]));
+      map.fitBounds(bounds, {
+        padding: { top: 80, bottom: 80, left: 60, right: 60 },
+        maxZoom: 13.5,
+        pitch: 45,
+        bearing: -15,
+        duration: 1200,
+      });
+    } else if (malaysiaPts.length === 1) {
+      map.flyTo({
+        center: [malaysiaPts[0][1], malaysiaPts[0][0]],
+        zoom: 13,
+        pitch: 45,
+        bearing: -15,
+        essential: true,
+      });
+    } else if (result.coordinates) {
+      map.flyTo({
+        center: [result.coordinates[1], result.coordinates[0]],
+        zoom: 12,
+        pitch: 45,
+        bearing: -15,
+        essential: true,
+      });
     }
 
     const geoJsonData = {
@@ -679,47 +701,62 @@ function RentVision() {
                                         </span>
 
                                         <div className="absolute bottom-full left-0 mb-2 w-64 p-3 bg-slate-800 text-white text-[11px] leading-relaxed rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-all z-50 normal-case tracking-normal font-normal">
-                                            Ini mengira peratusan pendapatan isi rumah median setempat yang diperlukan untuk mampu menyewa pada kadar sewa median di daerah ini. Ambang melebihi 30% menunjukkan beban perumahan.
+                                            Ini mengira peratusan pendapatan isi rumah median setempat yang diperlukan untuk mampu menyewa pada kadar sewa median di daerah ini. Paras melebihi 30% menunjukkan beban perumahan.
                                             <div className="absolute top-full left-8 -translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
                                         </div>
                                     </div>
 
-                                    <span className={`px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded border whitespace-nowrap shrink-0 shadow-xs ${
-                                        !result.rentToIncomeRatio || result.rentToIncomeRatio === 0 ? "bg-gray-100 text-gray-500 border-gray-200" :
-                                        result.rentToIncomeRatio < 25 ? "bg-green-100 text-green-700 border-green-200" :
-                                        result.rentToIncomeRatio <= 30 ? "bg-yellow-100 text-yellow-700 border-yellow-200" :
-                                        "bg-red-100 text-red-700 border-red-200"
+                                    <span className={`px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border whitespace-nowrap shrink-0 ${
+                                        !result.rentToIncomeRatio || result.rentToIncomeRatio === 0 ? "bg-slate-100 text-slate-500 border-slate-200" :
+                                        result.rentToIncomeRatio < 25 ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                                        result.rentToIncomeRatio <= 30 ? "bg-sky-50 text-sky-700 border-sky-200" :
+                                        "bg-rose-50 text-rose-700 border-rose-200"
                                     }`}>
                                         {!result.rentToIncomeRatio || result.rentToIncomeRatio === 0 ? "Data Tidak Tersedia" :
                                          result.rentToIncomeRatio < 25 ? "Mampu Milik" :
-                                         result.rentToIncomeRatio <= 30 ? "Mampu Milik" :
+                                         result.rentToIncomeRatio <= 30 ? "Sederhana" :
                                          "Membebankan"}
                                     </span>
                                 </div>
 
-                                <div className="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-100 my-auto">
-                                    <div className="flex flex-col">
-                                        <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Sewa Median</span>
-                                        <span className="text-xs font-semibold text-slate-700">RM {result.medianRent?.toLocaleString()}</span>
+                                <div className="bg-slate-50/90 p-3 rounded-xl border border-slate-900/10 my-auto space-y-2.5">
+                                    <div className="flex justify-between items-center">
+                                        <div className="flex flex-col">
+                                            <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Sewa Median</span>
+                                            <span className="text-xs font-semibold text-slate-700 tabular-nums">RM {result.medianRent?.toLocaleString()}</span>
+                                        </div>
+                                        <div className="text-center flex flex-col items-center">
+                                            <span className="text-[11px] font-bold text-slate-400">NISBAH</span>
+                                            <span className="text-[15px] ps-1 font-bold text-indigo-700 tabular-nums">{result.rentToIncomeRatio > 0 ? `${result.rentToIncomeRatio}%` : "N/A"}</span>
+                                        </div>
+                                        <div className="flex flex-col text-right">
+                                            <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Pendapatan Median</span>
+                                            <span className="text-xs font-semibold text-slate-700 tabular-nums">RM {result.localIncome > 0 ? result.localIncome.toLocaleString() : "N/A"}</span>
+                                        </div>
                                     </div>
-                                    <div className="text-center flex flex-col items-center">
-                                        <span className="text-[11px] font-bold text-slate-400">NISBAH</span>
-                                        <span className="text-[15px] ps-1 font-bold text-purple-600">{result.rentToIncomeRatio > 0 ? `${result.rentToIncomeRatio}%` : "N/A"}</span>
-                                    </div>
-                                    <div className="flex flex-col text-right">
-                                        <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Pendapatan Median</span>
-                                        <span className="text-xs font-semibold text-slate-700">RM {result.localIncome > 0 ? result.localIncome.toLocaleString() : "N/A"}</span>
-                                    </div>
+                                    {result.rentToIncomeRatio > 0 && (
+                                        <div className="relative h-2 w-full rounded-full bg-slate-200/80 overflow-hidden" title={`Nisbah ${result.rentToIncomeRatio}% berbanding paras 30%`}>
+                                            <div
+                                                className={`h-full rounded-full transition-all duration-500 ${
+                                                    result.rentToIncomeRatio < 25 ? "bg-emerald-400" :
+                                                    result.rentToIncomeRatio <= 30 ? "bg-[#818cf8]" :
+                                                    "bg-rose-400"
+                                                }`}
+                                                style={{ width: `${Math.min(100, result.rentToIncomeRatio)}%` }}
+                                            />
+                                            <span className="absolute inset-y-0 left-[30%] w-0.5 bg-slate-700/60" title="Paras 30%" />
+                                        </div>
+                                    )}
                                 </div>
 
                                 {result.rentToIncomeRatio > 0 && (
                                     <p className="text-[13px] text-gray-500 mt-1 leading-relaxed italic px-1">
                                         {
                                             result.rentToIncomeRatio < 25
-                                            ? "Kawasan ini dianggap mampu milik. Sewa median menggunakan peratusan pendapatan setempat yang sihat, jauh di bawah ambang 30%."
+                                            ? "Kawasan ini dianggap mampu milik. Sewa median menggunakan peratusan pendapatan setempat yang sihat, jauh di bawah paras 30%."
                                             : result.rentToIncomeRatio <= 30
-                                            ? "Sewa di sini menekan pendapatan setempat, menghampiri ambang kewangan maksimum 30% yang disyorkan."
-                                            : "Kawasan ini sangat membebankan. Sewa median melebihi peratusan yang sihat dan mampan daripada pendapatan median setempat."
+                                            ? "Sewa di sini masih dalam paras kemampuan, menghampiri paras maksimum 30% yang disyorkan."
+                                            : "Kawasan ini membebankan. Sewa median melebihi paras 30% daripada pendapatan median setempat."
                                         }
                                     </p>
                                 )}
@@ -797,7 +834,7 @@ function RentVision() {
 
                     <div className="w-full lg:w-1/2 flex flex-col gap-3 flex-1 min-h-0">
 
-                        <div className="bg-white p-4 rounded-xl shadow-md border border-gray-200 shrink-0">
+                        <div className="bg-white/85 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-slate-900/10 shrink-0">
                             <h4 className="font-bold text-gray-900 mb-4 text-sm uppercase tracking-wide">Ciri-ciri Utama Hartanah</h4>
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-100">
@@ -839,7 +876,7 @@ function RentVision() {
                                     </div>
                                     <div className="min-w-0">
                                         <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Perabot</p>
-                                        <p className="text-xs font-bold text-slate-800 truncate" title={result.commonFeatures.furnishing}>
+                                        <p className="text-xs font-bold text-slate-800 leading-snug break-words" title={result.commonFeatures.furnishing}>
                                             {result.commonFeatures.furnishing || 'N/A'}
                                         </p>
                                     </div>
@@ -847,31 +884,43 @@ function RentVision() {
                             </div>
                         </div>
 
-                        <div className="bg-white p-4 rounded-xl shadow-md border border-gray-200 flex-1 flex flex-col min-h-0">
+                        <div className="bg-white/85 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-slate-900/10 flex-1 flex flex-col min-h-0">
                             <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-xs uppercase tracking-wide shrink-0">
                                 <ArrowRightLeft size={16} className="text-gray-400"/>
                                 {result.query.houseType ? "Perbandingan Jenis Hartanah Lain" : "Pecahan Jenis Hartanah"}
                             </h2>
-                            <div className="space-y-3 overflow-y-auto custom-scrollbar pr-1 flex-1 min-h-0 pb-1">
-                                {result.comparison && result.comparison.length > 0 ? result.comparison.map((item, idx) => (
-                                    <div
-                                        key={idx}
-                                        onClick={() => handleCompareClick(item.type)}
-                                        className="group flex justify-between items-center p-3 rounded-lg border border-gray-200 bg-white shadow-sm hover:shadow-md hover:border-blue-300 hover:bg-blue-50 hover:-translate-y-0.5 cursor-pointer transition-all duration-200"
-                                    >
-                                        <div>
-                                            <p className="font-semibold text-sm text-gray-700 group-hover:text-blue-700 transition-colors">
-                                                {item.type}
-                                            </p>
-                                        </div>
-                                        <div className="flex items-center gap-2 text-right">
-                                            <p className="font-bold text-gray-900 whitespace-nowrap">
-                                                RM {item.medianRent?.toLocaleString()}
-                                            </p>
-                                            <ChevronRight size={16} className="text-gray-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
-                                        </div>
-                                    </div>
-                                )) : <div className="text-sm text-gray-400 italic">Tiada data perbandingan.</div>}
+                            <div className="space-y-2.5 overflow-y-auto custom-scrollbar pr-1 flex-1 min-h-0 pb-1">
+                                {result.comparison && result.comparison.length > 0 ? (() => {
+                                    const maxCompRent = Math.max(...result.comparison.map(c => Number(c.medianRent) || 0), 1);
+                                    return result.comparison.map((item, idx) => {
+                                        const barPct = Math.max(8, Math.round(((Number(item.medianRent) || 0) / maxCompRent) * 100));
+                                        return (
+                                            <div
+                                                key={idx}
+                                                onClick={() => handleCompareClick(item.type)}
+                                                className="group p-3 rounded-xl border border-slate-900/10 bg-white/75 hover:border-indigo-300 hover:bg-indigo-50/50 cursor-pointer transition-all duration-200 space-y-2"
+                                            >
+                                                <div className="flex justify-between items-center gap-2">
+                                                    <p className="font-semibold text-sm text-slate-700 group-hover:text-indigo-700 transition-colors">
+                                                        {item.type}
+                                                    </p>
+                                                    <div className="flex items-center gap-1.5 text-right shrink-0">
+                                                        <p className="font-bold text-slate-900 whitespace-nowrap tabular-nums">
+                                                            RM {item.medianRent?.toLocaleString()}
+                                                        </p>
+                                                        <ChevronRight size={15} className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                                                    </div>
+                                                </div>
+                                                <div className="h-1.5 w-full rounded-full bg-slate-900/[0.06] overflow-hidden">
+                                                    <div
+                                                        className="h-full rounded-full bg-gradient-to-r from-[#818cf8] to-[#60a5fa] transition-all duration-500"
+                                                        style={{ width: `${barPct}%` }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        );
+                                    });
+                                })() : <div className="text-sm text-gray-400 italic">Tiada data perbandingan.</div>}
                             </div>
                         </div>
                     </div>
@@ -887,25 +936,25 @@ function RentVision() {
 
       {/* BAHAGIAN KECERDASAN PASARAN & ANALIS AI (LEBAR PENUH) */}
       {result && (
-        <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <div className="bg-slate-50 border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div className="bg-white/85 backdrop-blur-md rounded-2xl shadow-sm border border-slate-900/10 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="bg-white/60 border-b border-slate-900/10 px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <MessageSquareQuote size={20} className="text-purple-600" />
+              <MessageSquareQuote size={20} className="text-indigo-600" />
               <div>
-                <h4 className="font-bold text-gray-900 text-base">Kecerdasan Pasaran & Analis AI</h4>
-                <p className="text-xs text-gray-500">
+                <h4 className="font-bold text-slate-900 text-base">Kecerdasan Pasaran &amp; Analis AI</h4>
+                <p className="text-xs text-slate-500">
                   Analisis suasana kawasan, kekangan penyenaraian, dan soal jawab interaktif bersama Gemini
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-1 bg-purple-100 text-purple-700 text-[10px] font-bold uppercase rounded tracking-wide">
+            <span className="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[10px] font-bold uppercase rounded-full tracking-wide">
               Gemini 2.5
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-900/10">
             {/* Panel Kiri: Profil Suasana & Penambat Pasaran */}
-            <div className="lg:col-span-5 p-6 bg-white flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 bg-white/50 flex flex-col justify-between">
               {vibeError && (
                 <ErrorBanner
                   message={vibeError}
@@ -1111,11 +1160,11 @@ function RentVision() {
       {/* BAHAGIAN CARTA */}
       {result && (
       <div className="flex flex-col gap-6 pb-12 mt-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 w-full transition-colors">
-                <div className="flex justify-between items-end mb-6 border-b border-gray-200 pb-2">
+            <div className="bg-white/85 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-slate-900/10 w-full transition-colors">
+                <div className="flex justify-between items-end mb-6 border-b border-slate-900/10 pb-3">
                     <div>
-                        <h3 className="font-bold text-gray-900 text-lg">Trend Sewa Median</h3>
-                        <p className="text-xs text-gray-500">Pergerakan harga bersejarah</p>
+                        <h3 className="font-bold text-slate-900 text-lg">Trend Sewa Median</h3>
+                        <p className="text-xs text-slate-500">Pergerakan harga bersejarah</p>
                     </div>
                     <div className="flex gap-6 text-right hidden sm:flex">
                         <div>
@@ -1180,11 +1229,11 @@ function RentVision() {
               </div>
           </div>
 
-        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 w-full transition-colors">
-            <div className="flex justify-between items-end mb-6 border-b border-gray-200 pb-2">
+        <div className="bg-white/85 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-slate-900/10 w-full transition-colors">
+            <div className="flex justify-between items-end mb-6 border-b border-slate-900/10 pb-3">
                 <div>
-                    <h3 className="font-bold text-gray-900 text-lg">Taburan Harga Pasaran</h3>
-                    <p className="text-xs text-gray-500">Jumlah penyenaraian merentas julat harga berbeza</p>
+                    <h3 className="font-bold text-slate-900 text-lg">Taburan Harga Pasaran</h3>
+                    <p className="text-xs text-slate-500">Jumlah penyenaraian merentas julat harga berbeza</p>
                 </div>
                 <div className="flex gap-6 text-right hidden sm:flex">
                     <div>
@@ -1204,8 +1253,8 @@ function RentVision() {
                       <BarChart data={result.distribution} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                           <defs>
                               <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="0%" stopColor="#10b981" stopOpacity={1}/>
-                                  <stop offset="100%" stopColor="#059669" stopOpacity={0.8}/>
+                                  <stop offset="0%" stopColor="#818cf8" stopOpacity={0.95}/>
+                                  <stop offset="100%" stopColor="#60a5fa" stopOpacity={0.75}/>
                               </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" strokeOpacity={0.4} />

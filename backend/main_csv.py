@@ -8,6 +8,7 @@ import logging
 import time
 import math
 import secrets
+from pathlib import Path
 from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Optional, List, Dict, Any, Tuple
@@ -407,6 +408,122 @@ def analyze_market_vibes(description_list: List[str], location_name: str) -> Tup
         }, False
 
 
+# --- DISTRICT-AWARE LAND-POLYGON COORDINATE FILTER ---
+_DISTRICT_POLYS: Optional[Dict[Tuple[str, str], List[Tuple[float, float, float, float, List[List[float]]]]]] = None
+_STATE_POLYS: Optional[Dict[str, List[Tuple[float, float, float, float, List[List[float]]]]]] = None
+_DISTRICT_ALIASES = {
+    "larut & matang": "larut dan matang",
+}
+
+
+def _norm_poly_district(name: Any) -> str:
+    cleaned = clean_geo(name).lower()
+    if cleaned.startswith("daerah "):
+        cleaned = cleaned[7:].strip()
+    return _DISTRICT_ALIASES.get(cleaned, cleaned)
+
+
+def _get_district_and_state_polys() -> Tuple[
+    Dict[Tuple[str, str], List[Tuple[float, float, float, float, List[List[float]]]]],
+    Dict[str, List[Tuple[float, float, float, float, List[List[float]]]]],
+]:
+    """Lazy-load Malaysia ADM2 district & state exterior polygon rings for coordinate validation."""
+    global _DISTRICT_POLYS, _STATE_POLYS
+    if _DISTRICT_POLYS is not None and _STATE_POLYS is not None:
+        return _DISTRICT_POLYS, _STATE_POLYS
+
+    geojson_path = Path(__file__).resolve().parent.parent / "public" / "data" / "administrative_2_district.geojson"
+    dist_map: Dict[Tuple[str, str], List[Tuple[float, float, float, float, List[List[float]]]]] = {}
+    state_map: Dict[str, List[Tuple[float, float, float, float, List[List[float]]]]] = {}
+
+    if geojson_path.exists():
+        try:
+            with open(geojson_path, "r", encoding="utf-8") as f:
+                gj = json.load(f)
+            for feat in gj.get("features", []):
+                props = feat.get("properties") or {}
+                st_key = clean_geo(props.get("state", "")).lower()
+                dt_key = _norm_poly_district(props.get("district", ""))
+                geom = feat.get("geometry") or {}
+                gtype = geom.get("type")
+                coords = geom.get("coordinates") or []
+                rings = [coords[0]] if gtype == "Polygon" and coords else (
+                    [p[0] for p in coords if p] if gtype == "MultiPolygon" else []
+                )
+                for ring in rings:
+                    xs = [pt[0] for pt in ring]
+                    ys = [pt[1] for pt in ring]
+                    entry = (min(xs) - 0.025, max(xs) + 0.025, min(ys) - 0.025, max(ys) + 0.025, ring)
+                    dist_map.setdefault((st_key, dt_key), []).append(entry)
+                    state_map.setdefault(st_key, []).append(entry)
+        except Exception as exc:
+            logger.warning("Failed to load Malaysia district GeoJSON (%s): %s", geojson_path, exc)
+
+    _DISTRICT_POLYS = dist_map
+    _STATE_POLYS = state_map
+    return dist_map, state_map
+
+
+def _point_in_ring(x: float, y: float, ring: List[List[float]]) -> bool:
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / ((yj - yi) or 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _is_in_polys(
+    lat: float,
+    lon: float,
+    polys: List[Tuple[float, float, float, float, List[List[float]]]],
+) -> bool:
+    if not (0.8 <= lat <= 7.5 and 99.5 <= lon <= 119.5):
+        return False
+    if not polys:
+        return True
+    for dlat, dlon in ((0.0, 0.0), (0.015, 0.0), (-0.015, 0.0), (0.0, 0.015), (0.0, -0.015)):
+        px, py = lon + dlon, lat + dlat
+        for minx, maxx, miny, maxy, ring in polys:
+            if minx <= px <= maxx and miny <= py <= maxy and _point_in_ring(px, py, ring):
+                return True
+    return False
+
+
+def filter_malaysia_land_coords(frame: pd.DataFrame) -> pd.DataFrame:
+    """Null out off-land/sea or wrong-state/district coordinates at load time so map pins stay accurate."""
+    if "latitude" not in frame.columns or "longitude" not in frame.columns:
+        return frame
+    frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
+    frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
+    dist_map, state_map = _get_district_and_state_polys()
+    valid_mask = frame["latitude"].between(0.8, 7.5) & frame["longitude"].between(99.5, 119.5)
+
+    if valid_mask.any() and dist_map:
+        sub = frame.loc[valid_mask, ["state", "district", "latitude", "longitude"]].drop_duplicates()
+        bad_keys = set()
+        for r in sub.itertuples(index=False):
+            st_key = clean_geo(r.state).lower()
+            dt_key = _norm_poly_district(r.district)
+            polys = dist_map.get((st_key, dt_key)) or state_map.get(st_key) or []
+            if not _is_in_polys(float(r.latitude), float(r.longitude), polys):
+                bad_keys.add((r.state, r.district, float(r.latitude), float(r.longitude)))
+        if bad_keys:
+            row_keys = zip(frame["state"], frame["district"], frame["latitude"], frame["longitude"])
+            in_district_mask = [k not in bad_keys for k in row_keys]
+            valid_mask = valid_mask & pd.Series(in_district_mask, index=frame.index)
+
+    dropped = int((~valid_mask & frame["latitude"].notna()).sum())
+    frame.loc[~valid_mask, ["latitude", "longitude"]] = np.nan
+    if dropped:
+        logger.info("Filtered %d off-land/mismatched coordinates from map plotting.", dropped)
+    return frame
+
+
 # --- DATASET LOADING (Item 8.2) ---
 def load_dataset() -> dict:
     """Build a fresh dataset dict; does NOT touch globals."""
@@ -428,6 +545,7 @@ def load_dataset() -> dict:
     new_df['state'] = new_df['state'].apply(clean_geo)
     new_df['district'] = new_df['district'].apply(clean_geo)
     new_df['standard_type'] = new_df['standard_type'].astype(str).str.strip().str.title()
+    new_df = filter_malaysia_land_coords(new_df)
 
     if new_df.empty:
         raise RuntimeError("main_listings returned 0 usable rows")
@@ -694,7 +812,10 @@ def search_rentals(state: str, district: str, houseType: str = ""):
     target_df['latitude'] = pd.to_numeric(target_df['latitude'], errors='coerce')
     target_df['longitude'] = pd.to_numeric(target_df['longitude'], errors='coerce')
     valid_geo_df = target_df.dropna(subset=['latitude', 'longitude'])
-    valid_geo_df = valid_geo_df[(valid_geo_df['latitude'] != 0.0) & (valid_geo_df['longitude'] != 0.0)].copy()
+    valid_geo_df = valid_geo_df[
+        valid_geo_df['latitude'].between(0.8, 7.5) &
+        valid_geo_df['longitude'].between(99.5, 119.5)
+    ].copy()
 
     median_rent = int(target_df['rent_price'].median())
     min_rent = int(target_df['rent_price'].min())
@@ -997,13 +1118,49 @@ def get_heatmap_stats():
         districts_df['name'] = districts_df['name'].apply(clean_geo)
         districts_df['parent_state'] = districts_df['parent_state'].apply(clean_geo)
 
+        hotspots_list = []
+        try:
+            hotspots_query = f"""
+                WITH monthly AS (
+                    SELECT state, district, DATE_TRUNC('month', extract_date) AS m,
+                           COUNT(*) AS cnt,
+                           percentile_cont(0.5) WITHIN GROUP (ORDER BY rent_price) AS med
+                    FROM {RENTAL_TABLE}
+                    WHERE extract_date IS NOT NULL AND rent_price > 0
+                    GROUP BY state, district, m
+                ),
+                months AS (SELECT DISTINCT m FROM monthly ORDER BY m DESC LIMIT 2)
+                SELECT m1.state, m1.district,
+                       m1.cnt AS listing_count,
+                       ROUND(m1.med::numeric, 0) AS median_price,
+                       ROUND(((m1.med - m0.med) / NULLIF(m0.med, 0) * 100)::numeric, 1) AS mom_pct
+                FROM monthly m1
+                JOIN monthly m0 ON m1.state = m0.state AND m1.district = m0.district
+                WHERE m1.m = (SELECT MAX(m) FROM months)
+                  AND m0.m = (SELECT MIN(m) FROM months)
+                  AND m1.cnt >= 20 AND m0.cnt >= 20 AND m1.med > m0.med
+                ORDER BY mom_pct DESC NULLS LAST
+                LIMIT 5
+            """
+            hotspots_df = pd.read_sql_query(hotspots_query, engine)
+            if not hotspots_df.empty:
+                hotspots_df['state'] = hotspots_df['state'].apply(clean_geo)
+                hotspots_df['district'] = hotspots_df['district'].apply(clean_geo)
+                hotspots_df['median_price'] = hotspots_df['median_price'].astype(int)
+                hotspots_df['listing_count'] = hotspots_df['listing_count'].astype(int)
+                hotspots_df['mom_pct'] = hotspots_df['mom_pct'].astype(float)
+                hotspots_list = hotspots_df.to_dict('records')
+        except Exception:
+            logger.warning("Hotspot spike calculation skipped.")
+
         return {
             "states": states_df.drop_duplicates(subset=['name'], keep='first').to_dict('records'),
-            "districts": districts_df.drop_duplicates(subset=['state', 'name'], keep='first').to_dict('records')
+            "districts": districts_df.drop_duplicates(subset=['state', 'name'], keep='first').to_dict('records'),
+            "hotspots": hotspots_list,
         }
     except Exception:
         logger.exception("Heatmap aggregation error")
-        return {"error": "Datasets not loaded", "states": [], "districts": []}
+        return {"error": "Datasets not loaded", "states": [], "districts": [], "hotspots": []}
 
 
 @app.post("/predict-scenarios")

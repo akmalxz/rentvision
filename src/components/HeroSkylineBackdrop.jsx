@@ -43,6 +43,31 @@ function FarHorizonTile({ tileId }) {
 
         <rect x="1320" y="104" width="48" height="116" rx="3" />
       </g>
+
+      {/* Iconic Malaysian Landmarks (Petronas Twin Towers / KLCC & Menara TRX) */}
+      <g fill={`url(#farApt-${tileId})`}>
+        {/* Petronas Twin Towers (KLCC) */}
+        <g>
+          {/* Tower 1 (Left) */}
+          <rect x="556" y="72" width="22" height="148" rx="2" />
+          <rect x="560" y="54" width="14" height="18" rx="1" />
+          <polygon points="564,54 567,22 570,54" />
+          {/* Tower 2 (Right) */}
+          <rect x="594" y="72" width="22" height="148" rx="2" />
+          <rect x="598" y="54" width="14" height="18" rx="1" />
+          <polygon points="602,54 605,22 608,54" />
+          {/* Skybridge */}
+          <rect x="578" y="116" width="16" height="6" rx="1" />
+        </g>
+
+        {/* Menara TRX (The Exchange 106) */}
+        <g>
+          <polygon points="914,220 918,62 946,62 950,220" />
+          {/* Faceted Crown */}
+          <polygon points="918,62 932,20 946,62" />
+          <line x1="932" y1="20" x2="932" y2="62" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1" />
+        </g>
+      </g>
     </svg>
   );
 }
@@ -50,6 +75,12 @@ function FarHorizonTile({ tileId }) {
 const TERES_LEFT = [178, 238, 298, 358];
 const SEMID_CENTER = [612, 692, 766];
 const TERES_RIGHT = [1014, 1074, 1134, 1194];
+const ROOF_PRICE_TAGS = [
+  { x: 248, y: 112, type: 'Teres', label: 'Teres · RM 2,100', delay: '0s' },
+  { x: 522, y: 34, type: 'Kondo', label: 'Kondo · RM 2,300', delay: '1.8s' },
+  { x: 866, y: 58, type: 'Pangsapuri', label: 'Pangsapuri · RM 1,350', delay: '3.4s' },
+  { x: 1112, y: 112, type: 'Bandar', label: 'Bandar · RM 1,600', delay: '4.9s' },
+];
 const TWINKLE_WINDOWS = [
   { x: 190, y: 174, delay: '0s' },
   { x: 250, y: 174, delay: '1.3s' },
@@ -68,14 +99,15 @@ const TWINKLE_WINDOWS = [
   { x: 1314, y: 116, delay: '1.5s' },
 ];
 
-function MidNeighborhoodTile({ tileId }) {
+function MidNeighborhoodTile({ tileId, priceTags }) {
   return (
-    <svg
-      viewBox="0 0 1440 220"
-      preserveAspectRatio="none"
-      className="w-1/2 h-full shrink-0"
-      fill="none"
-    >
+    <div className="relative w-1/2 h-full shrink-0">
+      <svg
+        viewBox="0 0 1440 220"
+        preserveAspectRatio="none"
+        className="w-full h-full"
+        fill="none"
+      >
       <defs>
         <linearGradient id={`condoMid-${tileId}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.20" />
@@ -166,6 +198,22 @@ function MidNeighborhoodTile({ tileId }) {
         <circle cx="1428" cy="182" r="16" />
       </g>
     </svg>
+
+      {/* Undistorted HTML floating rental price pills anchored above rooftops */}
+      {priceTags.map((tag, idx) => (
+        <span
+          key={`tag-${tileId}-${idx}`}
+          style={{
+            left: `${((tag.x + 29) / 1440) * 100}%`,
+            top: `${(tag.y / 220) * 100}%`,
+            animationDelay: tag.delay,
+          }}
+          className="absolute -translate-x-1/2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/85 border border-indigo-300/55 text-[10px] font-bold text-indigo-700/90 tabular-nums whitespace-nowrap shadow-2xs animate-tag-float"
+        >
+          {tag.label}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -175,7 +223,38 @@ function MidNeighborhoodTile({ tileId }) {
  * and a 2-layer seamless parallax scrolling neighborhood panorama (rolling hills,
  * taman rumah teres, semi-D, mid-rise apartments, and stepped condominiums).
  */
-function HeroSkylineBackdrop() {
+function HeroSkylineBackdrop({ activePrice = 0 }) {
+  const [parallax, setParallax] = React.useState({ x: 0, y: 0 });
+
+  React.useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    let rafId = 0;
+    const onMove = (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => setParallax({ x: nx, y: ny }));
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const priceTags = React.useMemo(() => {
+    const base = Number(activePrice) || 0;
+    if (base <= 0) return ROOF_PRICE_TAGS;
+    const scales = [0.9, 1.0, 0.65, 0.78];
+    return ROOF_PRICE_TAGS.map((tag, idx) => {
+      const val = Math.max(400, Math.round((base * scales[idx]) / 50) * 50);
+      return { ...tag, label: `${tag.type} · RM ${val.toLocaleString()}` };
+    });
+  }, [activePrice]);
   return (
     <div
       aria-hidden="true"
@@ -188,64 +267,52 @@ function HeroSkylineBackdrop() {
       <div className="absolute -top-24 -left-24 w-[44vw] h-[44vw] max-w-[620px] max-h-[620px] rounded-full bg-gradient-to-br from-indigo-200/40 via-sky-100/25 to-transparent blur-3xl animate-aurora-1" />
       <div className="absolute top-[18%] -right-24 w-[40vw] h-[40vw] max-w-[560px] max-h-[560px] rounded-full bg-gradient-to-tl from-teal-200/40 via-emerald-100/25 to-transparent blur-3xl animate-aurora-2" />
 
-      {/* Warm morning sun with softly rotating rays */}
+      {/* Warm glowing morning sun */}
       <div className="absolute top-[4%] right-[14%] w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
-        <svg
-          viewBox="0 0 200 200"
-          className="absolute inset-0 w-full h-full opacity-35 animate-sun-rays"
-          fill="none"
-        >
-          {Array.from({ length: 12 }).map((_, idx) => (
-            <line
-              key={idx}
-              x1="100"
-              y1="14"
-              x2="100"
-              y2="46"
-              stroke="#f59e0b"
-              strokeOpacity="0.45"
-              strokeWidth="2"
-              strokeLinecap="round"
-              transform={`rotate(${idx * 30} 100 100)`}
-            />
-          ))}
-        </svg>
         <div className="w-40 h-40 sm:w-52 sm:h-52 rounded-full animate-sun-glow relative">
           <div className="w-full h-full rounded-full bg-gradient-to-br from-amber-200/75 via-amber-100/40 to-transparent blur-2xl" />
           <div className="absolute inset-11 rounded-full bg-amber-50/90 blur-md" />
         </div>
       </div>
 
-      {/* Crisp translucent SVG clouds gliding continuously across the sky */}
-      <svg
-        viewBox="0 0 240 80"
-        className="absolute top-[9%] left-0 w-44 sm:w-56 text-white/85 drop-shadow-[0_4px_12px_rgba(148,163,184,0.12)] animate-cloud-pass-1"
-        style={{ animationDelay: '-14s' }}
-        fill="currentColor"
+      {/* Crisp translucent SVG clouds gliding continuously across the sky (with subtle mouse parallax) */}
+      <div
+        className="absolute inset-0 transition-transform duration-300 ease-out"
+        style={{ transform: `translate3d(${(parallax.x * 6).toFixed(1)}px, ${(parallax.y * 4).toFixed(1)}px, 0)` }}
       >
-        <path d="M44 64h148a22 22 0 0 0 4-43.6A34 34 0 0 0 132 14a30 30 0 0 0-54 14.5A20 20 0 0 0 44 64Z" />
-      </svg>
+        <svg
+          viewBox="0 0 240 80"
+          className="absolute top-[9%] left-0 w-44 sm:w-56 text-white/45 animate-cloud-pass-1"
+          style={{ animationDelay: '-14s' }}
+          fill="currentColor"
+        >
+          <path d="M44 64h148a22 22 0 0 0 4-43.6A34 34 0 0 0 132 14a30 30 0 0 0-54 14.5A20 20 0 0 0 44 64Z" />
+        </svg>
 
-      <svg
-        viewBox="0 0 260 88"
-        className="absolute top-[20%] left-0 w-52 sm:w-64 text-white/70 drop-shadow-[0_4px_12px_rgba(148,163,184,0.10)] animate-cloud-pass-2"
-        style={{ animationDelay: '-38s' }}
-        fill="currentColor"
-      >
-        <path d="M36 70h176a20 20 0 0 0 5-39.4A36 36 0 0 0 150 18a28 28 0 0 0-50 12 22 22 0 0 0-64 40Z" />
-      </svg>
+        <svg
+          viewBox="0 0 260 88"
+          className="absolute top-[20%] left-0 w-52 sm:w-64 text-white/35 animate-cloud-pass-2"
+          style={{ animationDelay: '-38s' }}
+          fill="currentColor"
+        >
+          <path d="M36 70h176a20 20 0 0 0 5-39.4A36 36 0 0 0 150 18a28 28 0 0 0-50 12 22 22 0 0 0-64 40Z" />
+        </svg>
 
-      <svg
-        viewBox="0 0 200 68"
-        className="absolute top-[33%] left-0 w-32 sm:w-44 text-white/60 animate-cloud-pass-3"
-        style={{ animationDelay: '-26s' }}
-        fill="currentColor"
-      >
-        <path d="M30 56h134a16 16 0 0 0 3-31.6A26 26 0 0 0 118 14a22 22 0 0 0-40 10A16 16 0 0 0 30 56Z" />
-      </svg>
+        <svg
+          viewBox="0 0 200 68"
+          className="absolute top-[33%] left-0 w-32 sm:w-44 text-white/25 animate-cloud-pass-3"
+          style={{ animationDelay: '-26s' }}
+          fill="currentColor"
+        >
+          <path d="M30 56h134a16 16 0 0 0 3-31.6A26 26 0 0 0 118 14a22 22 0 0 0-40 10A16 16 0 0 0 30 56Z" />
+        </svg>
+      </div>
 
       {/* Parallax Layer 1 (Far): Rolling Malaysian hills & distant apartments */}
-      <div className="absolute bottom-0 left-0 right-0 h-[175px] sm:h-[205px] lg:h-[225px] overflow-hidden">
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[175px] sm:h-[205px] lg:h-[225px] overflow-hidden transition-transform duration-300 ease-out"
+        style={{ transform: `translate3d(${(parallax.x * 3).toFixed(1)}px, ${(parallax.y * 2).toFixed(1)}px, 0)` }}
+      >
         <div className="flex w-[200%] h-full animate-panorama-slow">
           <FarHorizonTile tileId="a" />
           <FarHorizonTile tileId="b" />
@@ -253,10 +320,13 @@ function HeroSkylineBackdrop() {
       </div>
 
       {/* Parallax Layer 2 (Mid-Foreground): Malaysian taman teres, semi-D & condos */}
-      <div className="absolute bottom-0 left-0 right-0 h-[165px] sm:h-[195px] lg:h-[215px] overflow-hidden">
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[165px] sm:h-[195px] lg:h-[215px] overflow-hidden transition-transform duration-300 ease-out"
+        style={{ transform: `translate3d(${(parallax.x * -5).toFixed(1)}px, ${(parallax.y * -3).toFixed(1)}px, 0)` }}
+      >
         <div className="flex w-[200%] h-full animate-panorama-mid">
-          <MidNeighborhoodTile tileId="a" />
-          <MidNeighborhoodTile tileId="b" />
+          <MidNeighborhoodTile tileId="a" priceTags={priceTags} />
+          <MidNeighborhoodTile tileId="b" priceTags={priceTags} />
         </div>
       </div>
 
