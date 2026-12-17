@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, Building2,
   Calculator, Calendar, MapPin, RotateCw,
-  TrendingUp, X
+  TrendingUp
 } from 'lucide-react';
 import { apiFetch } from '../utils/api';
 import HeroSkylineBackdrop from '../components/HeroSkylineBackdrop';
 import HeroMalaysiaMap from '../components/HeroMalaysiaMap';
+import HousingComparison from '../components/HousingComparison';
 
 /* ----------------------------------------------------------------
    Smooth rAF count-up hook (respects prefers-reduced-motion)
@@ -118,16 +119,6 @@ const FALLBACK_SEGMENTS = [
   },
 ];
 
-function getHouseImage(type) {
-  const t = String(type || '').toLowerCase();
-  if (t.includes('kondominium') || t.includes('condo')) return '/images/houses/condo.jpg';
-  if (t.includes('khidmat') || t.includes('serviced') || t.includes('service')) return '/images/houses/serviced.jpg';
-  if (t.includes('pangsapuri') || t.includes('apartment')) return '/images/houses/apartment.jpg';
-  if (t.includes('teres') || t.includes('terrace')) return '/images/houses/terrace.jpg';
-  if (t.includes('pangsa') || t.includes('flat')) return '/images/houses/flat.jpg';
-  return '/images/houses/townhouse.jpg';
-}
-
 const AI_PREVIEW_SAMPLES = [
   'Petaling • 3 Bilik → RM 1,850',
   'Timur Laut • 2 Bilik → RM 1,650',
@@ -195,12 +186,9 @@ function Home() {
   const [segmentsData, setSegmentsData] = useState({ totalListings: 0, segments: [] });
   const [segmentsLoading, setSegmentsLoading] = useState(true);
   const [segmentsFallback, setSegmentsFallback] = useState(false);
-  const [segmentsVisible, setSegmentsVisible] = useState(false);
-  const [userIncomeInput, setUserIncomeInput] = useState('');
   const [syncedDistrict, setSyncedDistrict] = useState(null);
   const [spotlightHub, setSpotlightHub] = useState(null);
   const [aiPreviewIdx, setAiPreviewIdx] = useState(0);
-  const segmentsSectionRef = useRef(null);
 
   const loadSegments = useCallback(() => {
     return apiFetch('/home-segments')
@@ -275,30 +263,6 @@ function Home() {
   }, [fetchHomeData]);
 
   useEffect(() => {
-    const el = segmentsSectionRef.current;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-    if (!el || prefersReduced || typeof IntersectionObserver === 'undefined') {
-      const rafId = requestAnimationFrame(() => setSegmentsVisible(true));
-      return () => cancelAnimationFrame(rafId);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setSegmentsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const timer = setInterval(() => {
       setAiPreviewIdx((prev) => (prev + 1) % AI_PREVIEW_SAMPLES.length);
     }, 3600);
@@ -317,14 +281,6 @@ function Home() {
   const animTotalListings = useCountUp(stats.totalListings, 1100);
   const animTotalStates = useCountUp(stats.totalStates, 750);
   const animDistrictCount = useCountUp(districtCount, 900);
-
-  const maxSegmentRent = useMemo(() => {
-    if (!segmentsData.segments.length) return 1;
-    return Math.max(...segmentsData.segments.map((s) => Number(s.median_rent) || 0), 1);
-  }, [segmentsData.segments]);
-
-  const parsedIncome = Number(String(userIncomeInput).replace(/[^\d]/g, '')) || 0;
-  const budgetLimit = parsedIncome > 0 ? Math.round(parsedIncome * 0.3) : 0;
 
   const guidedDirectory = useMemo(
     () => [
@@ -631,197 +587,12 @@ function Home() {
       <div className="relative border-t border-slate-900/10 dark:border-line bg-gradient-to-b from-white dark:from-panel via-[#fcfcfd] dark:via-page to-[#f8fafc] dark:to-page">
         <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Section 01 — Jenis Kediaman (Image-Row Comparison Table) */}
-          <section
-            ref={segmentsSectionRef}
-            aria-labelledby="section-segments-heading"
-            className="py-12 lg:py-16 space-y-6"
-          >
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div className="space-y-1">
-                <span className="inline-block text-[11px] font-mono font-bold tracking-widest uppercase text-indigo-500 dark:text-brand">
-                  01 · Pecahan Pasaran
-                </span>
-                <h2
-                  id="section-segments-heading"
-                  className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight"
-                >
-                  Jenis Kediaman
-                </h2>
-                <p className="text-xs sm:text-sm text-copy">
-                  Bandingkan kadar sewa median dan spesifikasi tipikal kategori hartanah utama.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {segmentsFallback && (
-                  <span className="text-[11px] font-medium text-slate-400 dark:text-muted">
-                    Ringkasan Rujukan
-                  </span>
-                )}
-
-                {/* Inline 30% Household Budget Check Pill */}
-                <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/[0.03] dark:bg-subtle border border-slate-900/10 dark:border-line text-xs">
-                  <label htmlFor="home-income-input" className="font-semibold text-copy whitespace-nowrap">
-                    Pendapatan: RM
-                  </label>
-                  <input
-                    id="home-income-input"
-                    type="text"
-                    inputMode="numeric"
-                    value={userIncomeInput}
-                    onChange={(e) => setUserIncomeInput(e.target.value.replace(/[^\d]/g, '').slice(0, 7))}
-                    placeholder="cth. 5000"
-                    aria-label="Masukkan pendapatan bulanan untuk semakan had sewa 30 peratus"
-                    className="w-20 bg-white/90 dark:bg-panel/90 border border-slate-300/80 dark:border-line rounded-full px-2.5 py-0.5 text-xs font-bold text-ink placeholder:font-normal placeholder:text-slate-400 dark:placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-focus tabular-nums"
-                  />
-                  {userIncomeInput && (
-                    <button
-                      type="button"
-                      onClick={() => setUserIncomeInput('')}
-                      aria-label="Kosongkan pendapatan"
-                      className="text-slate-400 dark:text-muted hover:text-copy transition-colors cursor-pointer"
-                    >
-                      <X size={13} />
-                    </button>
-                  )}
-                  {budgetLimit > 0 && (
-                    <span className="pl-2 border-l border-slate-900/10 dark:border-line text-indigo-700 dark:text-brand font-bold tabular-nums whitespace-nowrap">
-                      Had 30%: RM {formatNumber(budgetLimit)}/bln
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {segmentsLoading ? (
-              <div className="divide-y divide-slate-900/10 dark:divide-line border-t border-b border-slate-900/10 dark:border-line">
-                {[0, 1, 2, 3, 4, 5].map((idx) => (
-                  <div key={idx} className="py-4 flex items-center gap-4">
-                    <Skeleton className="h-14 w-28 shrink-0" />
-                    <Skeleton className="h-5 w-48" />
-                    <Skeleton className="h-3 flex-1" />
-                    <Skeleton className="h-5 w-24 shrink-0" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="border-t border-b border-slate-900/10 dark:border-line">
-                {/* Table Header */}
-                <div className="hidden md:grid md:grid-cols-12 gap-4 py-2.5 px-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-muted border-b border-slate-900/10 dark:border-line">
-                  <div className="md:col-span-4 pl-2">Kategori Kediaman</div>
-                  <div className="md:col-span-4">Julat Sewa Median</div>
-                  <div className="md:col-span-2 text-right">Sewa / Bln</div>
-                  <div className="md:col-span-2 text-right pr-2">Spesifikasi Tipikal</div>
-                </div>
-
-                {/* Image + Bar Rows */}
-                <div className="divide-y divide-slate-900/[0.08] dark:divide-line">
-                  {segmentsData.segments.map((seg, idx) => {
-                    const barWidth =
-                      maxSegmentRent > 0
-                        ? Math.max(8, Math.round((Number(seg.median_rent || 0) / maxSegmentRent) * 100))
-                        : 0;
-                    const barColor =
-                      idx < 2
-                        ? 'from-[#818cf8] to-[#60a5fa]'
-                        : idx < 4
-                          ? 'from-[#a5b4fc] to-[#93c5fd]'
-                          : 'from-[#c7d2fe] to-[#bfdbfe]';
-
-                    const specs = [
-                      seg.median_bedrooms !== null && seg.median_bedrooms !== undefined
-                        ? `${seg.median_bedrooms} Bilik`
-                        : null,
-                      seg.median_bathrooms !== null && seg.median_bathrooms !== undefined
-                        ? `${seg.median_bathrooms} Air`
-                        : null,
-                      seg.median_size !== null && seg.median_size !== undefined
-                        ? `${formatNumber(seg.median_size)} kp`
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ');
-
-                    const isWithinBudget = budgetLimit > 0 && Number(seg.median_rent || 0) <= budgetLimit;
-                    const isOverBudget = budgetLimit > 0 && Number(seg.median_rent || 0) > budgetLimit;
-
-                    return (
-                      <Link
-                        key={seg.type}
-                        to={`/explorer?houseType=${encodeURIComponent(seg.type)}`}
-                        className={`relative grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center min-h-[82px] py-3.5 px-2 hover:bg-indigo-50/40 dark:hover:bg-brand-soft transition-all duration-300 group overflow-hidden ${
-                          isOverBudget ? 'opacity-60 hover:opacity-100 dark:opacity-100' : ''
-                        }`}
-                      >
-                        {/* Left-edge faded house photograph */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-0 left-0 w-36 sm:w-48 overflow-hidden"
-                        >
-                          <img
-                            src={getHouseImage(seg.type)}
-                            alt=""
-                            loading="lazy"
-                            className="w-full h-full object-cover opacity-80 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/65 dark:via-panel/70 to-white dark:to-panel" />
-                        </div>
-
-                        {/* Category & Share */}
-                        <div className="relative z-10 md:col-span-4 pl-20 sm:pl-28 pr-2">
-                          <p className="text-sm sm:text-[15px] font-bold text-ink group-hover:text-indigo-700 dark:group-hover:text-brand transition-colors leading-snug">
-                            {seg.type}
-                          </p>
-                          <p className="text-[11px] text-muted tabular-nums mt-0.5">
-                            Bahagian: <strong className="text-copy">{seg.share_pct}%</strong> ·{' '}
-                            {formatNumber(seg.count)} iklan
-                          </p>
-                        </div>
-
-                        {/* Horizontal Pastel Progress Bar (scroll-revealed) */}
-                        <div className="relative z-10 md:col-span-4 pl-20 sm:pl-28 md:pl-0 flex items-center">
-                          <div className="h-2.5 w-full rounded-full bg-slate-900/[0.06] dark:bg-raised overflow-hidden">
-                            <div
-                              className={`h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-700 ease-out`}
-                              style={{ width: `${segmentsVisible ? barWidth : 0}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Median Rent & Optional 30% Budget Status Badge */}
-                        <div className="relative z-10 md:col-span-2 pl-20 sm:pl-28 md:pl-0 flex flex-wrap md:justify-end items-center gap-1.5">
-                          <span className="text-base sm:text-lg font-extrabold text-ink group-hover:text-indigo-700 dark:group-hover:text-brand tabular-nums transition-colors">
-                            RM {formatNumber(seg.median_rent)}
-                          </span>
-                          {budgetLimit > 0 && (
-                            <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${
-                                isWithinBudget
-                                  ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                                  : 'bg-slate-100 dark:bg-raised text-muted border-slate-200 dark:border-line'
-                              }`}
-                            >
-                              {isWithinBudget ? '✓ Mampu' : 'Melebihi had'}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Typical Specs + Hover Arrow */}
-                        <div className="relative z-10 md:col-span-2 pl-20 sm:pl-28 md:pl-0 md:pr-2 flex items-center md:justify-end gap-2 text-xs text-muted tabular-nums">
-                          <span className="truncate">{specs || 'Teroka kategori'}</span>
-                          <ArrowRight
-                            size={14}
-                            className="shrink-0 text-slate-400 dark:text-muted group-hover:text-indigo-600 dark:group-hover:text-brand group-hover:translate-x-0.5 transition-all"
-                          />
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </section>
+          <HousingComparison
+            segments={segmentsData.segments}
+            loading={segmentsLoading}
+            fallback={segmentsFallback}
+            nationalRent={stats.medianRent}
+          />
 
           {/* Section 02 — Mula di Sini (4-Row Numbered Guided Directory) */}
           <section aria-labelledby="section-directory-heading" className="py-12 lg:py-16 border-t border-slate-900/10 dark:border-line space-y-6">

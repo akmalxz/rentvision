@@ -733,7 +733,7 @@ def get_home_stats():
     }
 
 
-def _safe_group_median(series: pd.Series, *, positive_only: bool = False, as_int: bool = False):
+def _safe_group_median(series: pd.Series, *, positive_only: bool = False, as_int: bool = False, decimals: int = 1):
     nums = pd.to_numeric(series, errors="coerce").dropna()
     nums = nums[nums > 0] if positive_only else nums[nums >= 0]
     if nums.empty:
@@ -743,7 +743,7 @@ def _safe_group_median(series: pd.Series, *, positive_only: bool = False, as_int
         return None
     if as_int:
         return int(round(med))
-    return int(med) if med.is_integer() else round(med, 1)
+    return int(med) if med.is_integer() else round(med, decimals)
 
 
 @app.get("/home-segments")
@@ -776,11 +776,19 @@ def get_home_segments():
         median_rent = _safe_group_median(grp["rent_price"], positive_only=True, as_int=True)
         if median_rent is None:
             median_rent = _safe_group_median(grp["rent_price"], positive_only=False, as_int=True) or 0
+        median_rent_per_sqft = None
+        if size_col:
+            rents = pd.to_numeric(grp["rent_price"], errors="coerce")
+            sizes = pd.to_numeric(grp[size_col], errors="coerce")
+            valid_pairs = (rents > 0) & (sizes > 0) & np.isfinite(rents) & np.isfinite(sizes)
+            rent_per_sqft = rents[valid_pairs] / sizes[valid_pairs]
+            median_rent_per_sqft = _safe_group_median(rent_per_sqft, positive_only=True, decimals=2)
         segments.append({
             "type": str(prop_type),
             "count": count_int,
             "share_pct": round((count_int / total_listings) * 100, 1) if total_listings > 0 else 0.0,
             "median_rent": median_rent,
+            "median_rent_per_sqft": median_rent_per_sqft,
             "median_bedrooms": _safe_group_median(grp[bed_col], positive_only=False, as_int=False) if bed_col else None,
             "median_bathrooms": _safe_group_median(grp[bath_col], positive_only=True, as_int=False) if bath_col else None,
             "median_size": _safe_group_median(grp[size_col], positive_only=True, as_int=True) if size_col else None,
