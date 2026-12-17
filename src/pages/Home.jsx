@@ -393,10 +393,10 @@ function Home() {
       <section className="relative min-h-[calc(100vh-5rem)] flex flex-col justify-between overflow-hidden">
         <HeroSkylineBackdrop activePrice={syncedDistrict?.price || spotlightHub?.stat?.price || stats.medianRent} />
 
-        <div className="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-6 lg:pt-10 lg:pb-8 flex flex-col gap-6 justify-between">
+        <div className="relative z-10 flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-7 lg:pt-8 lg:pb-8 flex flex-col gap-6 justify-between">
 
           {/* Main Hero Workspace */}
-          <div className="flex-1 flex flex-col justify-center">
+          <div className="flex-1 flex flex-col justify-start lg:pt-2">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-10 items-center">
 
               {/* Left Open Stack (Hero Title + National Median Affordability + KPIs + Quick Links) */}
