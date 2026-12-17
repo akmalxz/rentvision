@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, NavLink, Navigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { BrowserRouter as Router, Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { HomeIcon, BarChart, Scale, Map, TrendingUp, Database, BookOpen } from 'lucide-react';
 
 import JataNegara from './assets/jata-negara.png';
@@ -62,6 +62,96 @@ const NAV_ITEMS = [
   { to: '/technical-note', label: 'Nota Teknikal', icon: BookOpen },
 ];
 
+function TopNavLinks({ items }) {
+  const { pathname } = useLocation();
+  const containerRef = useRef(null);
+  const linkRefs = useRef({});
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
+
+  const updatePill = useCallback(() => {
+    const activeItem = items.find(({ to, end }) =>
+      end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`)
+    );
+    const activeEl = activeItem ? linkRefs.current[activeItem.to] : null;
+    const containerEl = containerRef.current;
+
+    if (!activeEl || !containerEl) {
+      setPillStyle((prev) => (prev.ready ? { ...prev, ready: false } : prev));
+      return;
+    }
+
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    setPillStyle((prev) =>
+      prev.left === left && prev.width === width && prev.ready
+        ? prev
+        : { left, width, ready: true }
+    );
+  }, [items, pathname]);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(updatePill);
+    const containerEl = containerRef.current;
+    if (!containerEl || typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updatePill);
+      return () => {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', updatePill);
+      };
+    }
+
+    const observer = new ResizeObserver(() => {
+      requestAnimationFrame(updatePill);
+    });
+    observer.observe(containerEl);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [updatePill]);
+
+  const getNavClass = ({ isActive }) =>
+    `relative z-10 flex min-h-9 items-center gap-1.5 rounded-full px-1.5 text-xs font-medium transition-colors whitespace-nowrap xl:min-h-8 xl:px-2 ${
+      isActive ? 'text-brand font-semibold' : 'text-muted hover:text-ink hover:bg-panel/60'
+    }`;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative ml-auto flex w-max items-center gap-0.5 rounded-full border border-line/70 bg-subtle/80 p-1"
+    >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-panel shadow-sm ring-1 ring-line/80 transition-[transform,width,opacity] duration-300 ease-out ${
+          pillStyle.ready ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          width: `${pillStyle.width}px`,
+          transform: `translateX(${pillStyle.left}px)`,
+        }}
+      />
+      {items.map(({ to, label, icon, end }) => {
+        const NavIcon = icon;
+        return (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            ref={(el) => {
+              linkRefs.current[to] = el;
+            }}
+            className={getNavClass}
+          >
+            <NavIcon size={14} aria-hidden="true" className="hidden min-[1400px]:block" />
+            <span>{label}</span>
+          </NavLink>
+        );
+      })}
+    </div>
+  );
+}
+
 function App() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -70,13 +160,6 @@ function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const getNavClass = ({ isActive }) =>
-    `flex min-h-9 items-center gap-1.5 rounded-full px-1.5 text-xs font-medium transition-colors whitespace-nowrap xl:min-h-8 xl:px-2 ${
-      isActive
-        ? 'bg-panel text-brand font-semibold shadow-sm ring-1 ring-line/80'
-        : 'text-muted hover:text-ink hover:bg-panel/60'
-    }`;
 
   return (
     <Router>
@@ -108,17 +191,7 @@ function App() {
             </div>
 
             <div className="custom-scrollbar min-w-0 flex-1 overflow-x-auto px-1 py-1">
-              <div className="ml-auto flex w-max items-center gap-0.5 rounded-full border border-line/70 bg-subtle/80 p-1">
-                {NAV_ITEMS.map(({ to, label, icon, end }) => {
-                  const NavIcon = icon;
-                  return (
-                    <NavLink key={to} to={to} end={end} className={getNavClass}>
-                      <NavIcon size={14} aria-hidden="true" className="hidden min-[1400px]:block" />
-                      <span>{label}</span>
-                    </NavLink>
-                  );
-                })}
-              </div>
+              <TopNavLinks items={NAV_ITEMS} />
             </div>
 
             <ThemeSelect />
