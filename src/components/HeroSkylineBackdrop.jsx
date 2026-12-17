@@ -156,6 +156,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
           <g key={`tl-${x}`}>
             <polygon points={`${x - 5},164 ${x + 27},140 ${x + 59},164`} />
             <rect x={x} y="164" width="54" height="56" />
+            <rect className="rv-skyline-house-window" x={x + 11} y="173" width="11" height="9" rx="1" />
           </g>
         ))}
 
@@ -163,6 +164,8 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
           <g key={`sd-${x}`}>
             <polygon points={`${x - 6},160 ${x + 31},134 ${x + 68},160`} />
             <rect x={x} y="160" width="62" height="60" />
+            <rect className="rv-skyline-house-window" x={x + 13} y="169" width="12" height="10" rx="1" />
+            <rect className="rv-skyline-house-window" x={x + 37} y="169" width="12" height="10" rx="1" />
           </g>
         ))}
 
@@ -170,6 +173,7 @@ function MidNeighborhoodTile({ tileId, priceTags }) {
           <g key={`tr-${x}`}>
             <polygon points={`${x - 5},164 ${x + 27},140 ${x + 59},164`} />
             <rect x={x} y="164" width="54" height="56" />
+            <rect className="rv-skyline-house-window" x={x + 32} y="173" width="11" height="9" rx="1" />
           </g>
         ))}
       </g>

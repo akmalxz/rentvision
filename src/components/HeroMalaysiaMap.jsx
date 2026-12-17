@@ -26,7 +26,7 @@ const RATIO_PALETTE = [
   { max: 40, label: '>30–40%', fill: 'var(--rv-map-ratio-3)' },
   { label: '>40%', fill: 'var(--rv-map-ratio-4)' },
 ];
-const HOTSPOT_RING_RADII = [10, 16, 22];
+const HOTSPOT_RING_RADII = [8, 12, 16];
 const UNAVAILABLE_FILL = 'var(--rv-map-no-data)';
 
 // Major Malaysian rental hub beacons projected directly onto the choropleth

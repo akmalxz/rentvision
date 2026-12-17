@@ -50,16 +50,16 @@ html[data-theme='dark'] .rv-home-map {
 .rv-map-hotspot-ring {
   fill: none;
   stroke: var(--rv-map-hotspot);
-  stroke-width: 1.75;
+  stroke-width: 1.25;
   vector-effect: non-scaling-stroke;
-  opacity: 0.8;
+  opacity: 0.55;
   animation: rv-map-hotspot-pulse 3.15s ease-out infinite;
 }
 
 @keyframes rv-map-hotspot-pulse {
-  0% { transform: scale(0.9); opacity: 0.95; }
-  35% { opacity: 0.8; }
-  85%, 100% { transform: scale(1.75); opacity: 0; }
+  0% { transform: scale(0.9); opacity: 0.62; }
+  35% { opacity: 0.48; }
+  85%, 100% { transform: scale(1.35); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -87,5 +87,21 @@ html[data-theme='dark'] .rv-home-skyline {
   --rv-skyline-apartments: #8791d1;
   --rv-skyline-neighborhood: #4a9b99;
   --rv-skyline-architecture-detail: #788aaf;
-  --rv-skyline-windows: #b7a584;
+  --rv-skyline-windows: #ffd78a;
+}
+
+.rv-skyline-house-window {
+  fill: var(--rv-skyline-windows);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+html[data-theme='dark'] .rv-skyline-house-window {
+  fill: #ffe2a1;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgb(255 175 76 / 0.65));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-skyline-house-window { transition: none; }
 }
